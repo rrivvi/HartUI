@@ -126,7 +126,7 @@ namespace HartUI.Controls
         private Color privateHoverBackground = Color.White;
 
         [Category("HartUI")]
-        public Color HoverBackground
+        public virtual Color HoverBackground
         {
             get
             {
@@ -143,7 +143,7 @@ namespace HartUI.Controls
         private Color privatePressedBackground = Color.WhiteSmoke;
 
         [Category("HartUI")]
-        public Color PressedBackground
+        public virtual Color PressedBackground
         {
             get
             {
@@ -177,7 +177,7 @@ namespace HartUI.Controls
         private Color privateHoverOutline = Color.FromArgb(32, 128, 128, 128);
 
         [Category("HartUI")]
-        public Color HoverOutline
+        public virtual Color HoverOutline
         {
             get
             {
@@ -194,7 +194,7 @@ namespace HartUI.Controls
         private Color privatePressedOutline = Color.FromArgb(64, 128, 128, 128);
 
         [Category("HartUI")]
-        public Color PressedOutline
+        public virtual Color PressedOutline
         {
             get
             {
@@ -387,7 +387,7 @@ namespace HartUI.Controls
         Color privatePressedForeColor = Color.FromArgb(32, 32, 32);
 
         [Category("HartUI")]
-        public Color PressedForeColor
+        public virtual Color PressedForeColor
         {
             get
             {
@@ -417,7 +417,7 @@ namespace HartUI.Controls
         Color privateHoverForeColor = Color.DimGray;
 
         [Category("HartUI")]
-        public Color HoverForeColor
+        public virtual Color HoverForeColor
         {
             get
             {
@@ -676,13 +676,12 @@ namespace HartUI.Controls
         }
 
         private Color lastImageTint = Color.Empty;
-        private ColorMatrix colorMatrix = null;
         private ImageAttributes imageAttributes = null;
 
         private Color privateImageTint = Color.Black;
 
         [Category("HartUI")]
-        public Color NormalImageTint
+        public virtual Color NormalImageTint
         {
             get
             {
@@ -699,7 +698,7 @@ namespace HartUI.Controls
         private Color privateHoverImageTint = Color.DimGray;
 
         [Category("HartUI")]
-        public Color HoverImageTint
+        public virtual Color HoverImageTint
         {
             get
             {
@@ -733,7 +732,7 @@ namespace HartUI.Controls
         private Color privatePressedImageTint = Color.FromArgb(32, 32, 32);
 
         [Category("HartUI")]
-        public Color PressedImageTint
+        public virtual Color PressedImageTint
         {
             get
             {

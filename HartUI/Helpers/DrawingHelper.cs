@@ -151,6 +151,33 @@ namespace HartUI.Helpers
             }
         }
 
+        public static Color BlendColor(Color color, int target, double fraction)
+        {
+            return Color.FromArgb(
+                color.A,
+                (int)Math.Round(color.R + (target - color.R) * fraction),
+                (int)Math.Round(color.G + (target - color.G) * fraction),
+                (int)Math.Round(color.B + (target - color.B) * fraction));
+        }
+
+        // return the perceived brightness. a max-saturation blue is perceived as darker than a max-saturation yellow
+        public static double PerceivedColorBrightness(Color c) => Math.Sqrt(0.299 * c.R * c.R + 0.587 * c.G * c.G + 0.114 * c.B * c.B);
+
+        public static Color ShiftColor(Color color, double delta)
+        {
+            ColorToHSV(color, out double hue, out double saturation, out double value);
+
+            value += delta;
+            if (value > 1d)
+            {
+                saturation = Math.Max(0d, saturation - (value - 1d));
+                value = 1d;
+            }
+            value = Math.Max(0d, value);
+
+            return ColorFromHSV(hue, saturation, value, color.A);
+        }
+
         public static class Imaging
         {
             public static ImageAttributes CreateTintImageAttributes(Color tintColor)
