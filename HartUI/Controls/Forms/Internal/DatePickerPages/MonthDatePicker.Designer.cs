@@ -30,7 +30,6 @@ namespace HartUI.Controls.Forms.Internal.DatePickerPages
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MonthDatePicker));
             this.sundayLabel = new HartUI.Controls.cuiLabel();
             this.mondayLabel = new HartUI.Controls.cuiLabel();
             this.wednesdayLabel = new HartUI.Controls.cuiLabel();
@@ -71,8 +70,8 @@ namespace HartUI.Controls.Forms.Internal.DatePickerPages
             this.button29 = new HartUI.Controls.cuiButtonGroup();
             this.button30 = new HartUI.Controls.cuiButtonGroup();
             this.button31 = new HartUI.Controls.cuiButtonGroup();
-            this.rightMonthButton = new HartUI.Controls.cuiButton();
             this.leftMonthButton = new HartUI.Controls.cuiButton();
+            this.rightMonthButton = new HartUI.Controls.cuiButton();
             this.panel1.SuspendLayout();
             this.dayPanel.SuspendLayout();
             this.SuspendLayout();
@@ -1415,47 +1414,6 @@ namespace HartUI.Controls.Forms.Internal.DatePickerPages
             this.button31.TextPadding = 12;
             this.button31.TextSpacing = 2;
             // 
-            // rightMonthButton
-            // 
-            this.rightMonthButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.rightMonthButton.CheckButton = false;
-            this.rightMonthButton.Checked = false;
-            this.rightMonthButton.CheckedBackground = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(106)))), ((int)(((byte)(0)))));
-            this.rightMonthButton.CheckedForeColor = System.Drawing.Color.Empty;
-            this.rightMonthButton.CheckedImageTint = System.Drawing.Color.Empty;
-            this.rightMonthButton.CheckedOutline = System.Drawing.Color.Empty;
-            this.rightMonthButton.Content = "";
-            this.rightMonthButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.rightMonthButton.DialogResult = System.Windows.Forms.DialogResult.None;
-            this.rightMonthButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
-            this.rightMonthButton.ForeColor = System.Drawing.Color.Gray;
-            this.rightMonthButton.HoverBackground = System.Drawing.Color.Empty;
-            this.rightMonthButton.HoverForeColor = System.Drawing.Color.Empty;
-            this.rightMonthButton.HoverImageTint = System.Drawing.Color.Gray;
-            this.rightMonthButton.HoverOutline = System.Drawing.Color.Empty;
-            this.rightMonthButton.Image = ((System.Drawing.Image)(resources.GetObject("rightMonthButton.Image")));
-            this.rightMonthButton.ImageExpand = new System.Drawing.Point(2, 2);
-            this.rightMonthButton.Location = new System.Drawing.Point(348, 167);
-            this.rightMonthButton.Name = "rightMonthButton";
-            this.rightMonthButton.NormalBackground = System.Drawing.Color.Empty;
-            this.rightMonthButton.NormalForeColor = System.Drawing.Color.Gray;
-            this.rightMonthButton.NormalImageTint = System.Drawing.Color.Gray;
-            this.rightMonthButton.NormalOutline = System.Drawing.Color.Empty;
-            this.rightMonthButton.OutlineThickness = 1.6F;
-            this.rightMonthButton.Padding = new System.Windows.Forms.Padding(12);
-            this.rightMonthButton.PressedBackground = System.Drawing.Color.Empty;
-            this.rightMonthButton.PressedForeColor = System.Drawing.Color.Empty;
-            this.rightMonthButton.PressedImageTint = System.Drawing.Color.Gray;
-            this.rightMonthButton.PressedOutline = System.Drawing.Color.Empty;
-            this.rightMonthButton.Rounding = new System.Windows.Forms.Padding(8);
-            this.rightMonthButton.Size = new System.Drawing.Size(29, 29);
-            this.rightMonthButton.TabIndex = 46;
-            this.rightMonthButton.TextAlignment = System.Drawing.StringAlignment.Center;
-            this.rightMonthButton.TextPadding = 12;
-            this.rightMonthButton.TextSpacing = 2;
-            this.rightMonthButton.Click += new System.EventHandler(this.rightMonthButton_Click);
-            this.rightMonthButton.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.rightMonthButton_PreviewKeyDown);
-            // 
             // leftMonthButton
             // 
             this.leftMonthButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
@@ -1474,7 +1432,7 @@ namespace HartUI.Controls.Forms.Internal.DatePickerPages
             this.leftMonthButton.HoverForeColor = System.Drawing.Color.Empty;
             this.leftMonthButton.HoverImageTint = System.Drawing.Color.Gray;
             this.leftMonthButton.HoverOutline = System.Drawing.Color.Empty;
-            this.leftMonthButton.Image = ((System.Drawing.Image)(resources.GetObject("leftMonthButton.Image")));
+            this.leftMonthButton.Image = global::HartUI.Properties.Resources.left_arrow;
             this.leftMonthButton.ImageExpand = new System.Drawing.Point(2, 2);
             this.leftMonthButton.Location = new System.Drawing.Point(313, 167);
             this.leftMonthButton.Name = "leftMonthButton";
@@ -1497,9 +1455,49 @@ namespace HartUI.Controls.Forms.Internal.DatePickerPages
             this.leftMonthButton.Click += new System.EventHandler(this.leftMonthButton_Click);
             this.leftMonthButton.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.leftMonthButton_PreviewKeyDown);
             // 
+            // rightMonthButton
+            // 
+            this.rightMonthButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.rightMonthButton.CheckButton = false;
+            this.rightMonthButton.Checked = false;
+            this.rightMonthButton.CheckedBackground = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(106)))), ((int)(((byte)(0)))));
+            this.rightMonthButton.CheckedForeColor = System.Drawing.Color.Empty;
+            this.rightMonthButton.CheckedImageTint = System.Drawing.Color.Empty;
+            this.rightMonthButton.CheckedOutline = System.Drawing.Color.Empty;
+            this.rightMonthButton.Content = "";
+            this.rightMonthButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.rightMonthButton.DialogResult = System.Windows.Forms.DialogResult.None;
+            this.rightMonthButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
+            this.rightMonthButton.ForeColor = System.Drawing.Color.Gray;
+            this.rightMonthButton.HoverBackground = System.Drawing.Color.Empty;
+            this.rightMonthButton.HoverForeColor = System.Drawing.Color.Empty;
+            this.rightMonthButton.HoverImageTint = System.Drawing.Color.Gray;
+            this.rightMonthButton.HoverOutline = System.Drawing.Color.Empty;
+            this.rightMonthButton.Image = global::HartUI.Properties.Resources.right_arrow;
+            this.rightMonthButton.ImageExpand = new System.Drawing.Point(2, 2);
+            this.rightMonthButton.Location = new System.Drawing.Point(348, 167);
+            this.rightMonthButton.Name = "rightMonthButton";
+            this.rightMonthButton.NormalBackground = System.Drawing.Color.Empty;
+            this.rightMonthButton.NormalForeColor = System.Drawing.Color.Gray;
+            this.rightMonthButton.NormalImageTint = System.Drawing.Color.Gray;
+            this.rightMonthButton.NormalOutline = System.Drawing.Color.Empty;
+            this.rightMonthButton.OutlineThickness = 1.6F;
+            this.rightMonthButton.Padding = new System.Windows.Forms.Padding(12);
+            this.rightMonthButton.PressedBackground = System.Drawing.Color.Empty;
+            this.rightMonthButton.PressedForeColor = System.Drawing.Color.Empty;
+            this.rightMonthButton.PressedImageTint = System.Drawing.Color.Gray;
+            this.rightMonthButton.PressedOutline = System.Drawing.Color.Empty;
+            this.rightMonthButton.Rounding = new System.Windows.Forms.Padding(8);
+            this.rightMonthButton.Size = new System.Drawing.Size(29, 29);
+            this.rightMonthButton.TabIndex = 46;
+            this.rightMonthButton.TextAlignment = System.Drawing.StringAlignment.Center;
+            this.rightMonthButton.TextPadding = 12;
+            this.rightMonthButton.TextSpacing = 2;
+            this.rightMonthButton.Click += new System.EventHandler(this.rightMonthButton_Click);
+            this.rightMonthButton.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.rightMonthButton_PreviewKeyDown);
+            // 
             // MonthDatePicker
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.leftMonthButton);
             this.Controls.Add(this.rightMonthButton);

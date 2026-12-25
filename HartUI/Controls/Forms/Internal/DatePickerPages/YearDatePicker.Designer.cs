@@ -30,7 +30,6 @@ namespace HartUI.Controls.Forms.Internal.DatePickerPages
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(YearDatePicker));
             this.cuiButtonGroup1 = new HartUI.Controls.cuiButtonGroup();
             this.cuiButtonGroup2 = new HartUI.Controls.cuiButtonGroup();
             this.cuiButtonGroup3 = new HartUI.Controls.cuiButtonGroup();
@@ -454,7 +453,7 @@ namespace HartUI.Controls.Forms.Internal.DatePickerPages
             this.leftYearButton.HoverForeColor = System.Drawing.Color.Empty;
             this.leftYearButton.HoverImageTint = System.Drawing.Color.Gray;
             this.leftYearButton.HoverOutline = System.Drawing.Color.Empty;
-            this.leftYearButton.Image = ((System.Drawing.Image)(resources.GetObject("leftYearButton.Image")));
+            this.leftYearButton.Image = global::HartUI.Properties.Resources.left_arrow;
             this.leftYearButton.ImageExpand = new System.Drawing.Point(2, 2);
             this.leftYearButton.Location = new System.Drawing.Point(313, 167);
             this.leftYearButton.Name = "leftYearButton";
@@ -495,7 +494,7 @@ namespace HartUI.Controls.Forms.Internal.DatePickerPages
             this.rightYearButton.HoverForeColor = System.Drawing.Color.Empty;
             this.rightYearButton.HoverImageTint = System.Drawing.Color.Gray;
             this.rightYearButton.HoverOutline = System.Drawing.Color.Empty;
-            this.rightYearButton.Image = ((System.Drawing.Image)(resources.GetObject("rightYearButton.Image")));
+            this.rightYearButton.Image = global::HartUI.Properties.Resources.right_arrow;
             this.rightYearButton.ImageExpand = new System.Drawing.Point(2, 2);
             this.rightYearButton.Location = new System.Drawing.Point(348, 167);
             this.rightYearButton.Name = "rightYearButton";
@@ -519,7 +518,6 @@ namespace HartUI.Controls.Forms.Internal.DatePickerPages
             // 
             // YearDatePicker
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.cuiButtonGroup1);
             this.Controls.Add(this.cuiButtonGroup2);

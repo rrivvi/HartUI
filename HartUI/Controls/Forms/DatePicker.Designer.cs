@@ -32,16 +32,15 @@ namespace HartUI.Controls.Forms
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DatePicker));
             this.pagePanel = new System.Windows.Forms.Panel();
-            this.cuiButton5 = new HartUI.Controls.cuiButton();
-            this.cuiButton3 = new HartUI.Controls.cuiButton();
-            this.cuiButton2 = new HartUI.Controls.cuiButton();
-            this.cuiButton1 = new HartUI.Controls.cuiButton();
             this.cuiLabel3 = new HartUI.Controls.cuiLabel();
             this.cuiFormRounder1 = new HartUI.Components.cuiFormRounder();
             this.cuiFormDrag1 = new HartUI.Components.cuiFormDrag(this.components);
             this.cuiControlDrag1 = new HartUI.Components.cuiControlDrag(this.components);
+            this.cuiButton5 = new HartUI.Controls.cuiButton();
+            this.cuiButton3 = new HartUI.Controls.cuiButton();
+            this.cuiButton2 = new HartUI.Controls.cuiButton();
+            this.cuiButton1 = new HartUI.Controls.cuiButton();
             this.SuspendLayout();
             // 
             // pagePanel
@@ -51,6 +50,32 @@ namespace HartUI.Controls.Forms
             this.pagePanel.Name = "pagePanel";
             this.pagePanel.Size = new System.Drawing.Size(376, 196);
             this.pagePanel.TabIndex = 26;
+            // 
+            // cuiLabel3
+            // 
+            this.cuiLabel3.Content = "yyyy,\\ xxxxxxxxx";
+            this.cuiLabel3.Font = new System.Drawing.Font("Microsoft YaHei UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.cuiLabel3.ForeColor = System.Drawing.SystemColors.AppWorkspace;
+            this.cuiLabel3.HorizontalAlignment = System.Drawing.StringAlignment.Near;
+            this.cuiLabel3.Location = new System.Drawing.Point(51, 16);
+            this.cuiLabel3.Name = "cuiLabel3";
+            this.cuiLabel3.Size = new System.Drawing.Size(261, 15);
+            this.cuiLabel3.TabIndex = 25;
+            this.cuiLabel3.TabStop = false;
+            // 
+            // cuiFormRounder1
+            // 
+            this.cuiFormRounder1.OutlineColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.cuiFormRounder1.Rounding = 8;
+            this.cuiFormRounder1.TargetForm = this;
+            // 
+            // cuiFormDrag1
+            // 
+            this.cuiFormDrag1.TargetForm = this;
+            // 
+            // cuiControlDrag1
+            // 
+            this.cuiControlDrag1.TargetControl = this.cuiLabel3;
             // 
             // cuiButton5
             // 
@@ -69,7 +94,7 @@ namespace HartUI.Controls.Forms
             this.cuiButton5.HoverForeColor = System.Drawing.Color.Empty;
             this.cuiButton5.HoverImageTint = System.Drawing.Color.Gray;
             this.cuiButton5.HoverOutline = System.Drawing.Color.Empty;
-            this.cuiButton5.Image = ((System.Drawing.Image)(resources.GetObject("cuiButton5.Image")));
+            this.cuiButton5.Image = global::HartUI.Properties.Resources.down_arrow;
             this.cuiButton5.ImageExpand = new System.Drawing.Point(2, 2);
             this.cuiButton5.Location = new System.Drawing.Point(16, 10);
             this.cuiButton5.Name = "cuiButton5";
@@ -217,35 +242,8 @@ namespace HartUI.Controls.Forms
             this.cuiButton1.Click += new System.EventHandler(this.cuiButton1_Click);
             this.cuiButton1.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.cuiButton1_PreviewKeyDown);
             // 
-            // cuiLabel3
-            // 
-            this.cuiLabel3.Content = "yyyy,\\ xxxxxxxxx";
-            this.cuiLabel3.Font = new System.Drawing.Font("Microsoft YaHei UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.cuiLabel3.ForeColor = System.Drawing.SystemColors.AppWorkspace;
-            this.cuiLabel3.HorizontalAlignment = System.Drawing.StringAlignment.Near;
-            this.cuiLabel3.Location = new System.Drawing.Point(51, 16);
-            this.cuiLabel3.Name = "cuiLabel3";
-            this.cuiLabel3.Size = new System.Drawing.Size(261, 15);
-            this.cuiLabel3.TabIndex = 25;
-            this.cuiLabel3.TabStop = false;
-            // 
-            // cuiFormRounder1
-            // 
-            this.cuiFormRounder1.OutlineColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.cuiFormRounder1.Rounding = 8;
-            this.cuiFormRounder1.TargetForm = this;
-            // 
-            // cuiFormDrag1
-            // 
-            this.cuiFormDrag1.TargetForm = this;
-            // 
-            // cuiControlDrag1
-            // 
-            this.cuiControlDrag1.TargetControl = this.cuiLabel3;
-            // 
             // DatePicker
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.Black;
             this.ClientSize = new System.Drawing.Size(400, 313);

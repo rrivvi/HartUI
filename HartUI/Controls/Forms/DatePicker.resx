@@ -117,16 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="cuiButton5.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vAAADrwBlbxySQAAALtJREFUSEvtjzEKwlAQRBOSIOIVvEjKVJLSMuDJLOwsbT2FdxEE0e7J4AR+vokG
-        6/9gYf/uzGySZYlE4gNAVQFr9b+wXtqqf09icQHseHMGVmMma7WTRshTxLoBNqlq4GrjCViGR6zRTDsh
-        bT0ImyI40gA3BxyBRbBTr5mQpolzvhIEtcDdQXt/tUq90K6N/bPwgRzYAg/gCVxc6jXTLo+9swn+pHNo
-        j/ou1v+FD5TABji41JexNpFIjPMCUT4mTTiXmCsAAAAASUVORK5CYII=
-</value>
-  </data>
   <metadata name="cuiFormRounder1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
