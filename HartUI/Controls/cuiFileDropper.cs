@@ -208,7 +208,7 @@ namespace HartUI.Controls
 
             modifiedCR.Inflate(-(int)(OutlineThickness), -(int)(OutlineThickness));
 
-            using (GraphicsPath roundBackground = GeneralHelper.RoundRect(modifiedCR, Rounding))
+            using (GraphicsPath roundBackground = GraphicsPathHelper.RoundRect(modifiedCR, Rounding))
             using (SolidBrush brush = new SolidBrush(PanelColor))
             using (Pen pen = new Pen(DashedOutlineColor, OutlineThickness) { DashStyle = DashedOutline ? DashStyle.Dash : DashStyle.Solid })
             using (SolidBrush textBrush = new SolidBrush(hover ? HoverForeColor : NormalForeColor))
@@ -315,7 +315,7 @@ namespace HartUI.Controls
                     RectangleF focusRect = focusContentRect;
                     focusRect.Inflate(4, 4);
 
-                    using (GraphicsPath focusPath = GeneralHelper.RoundRect(focusRect, new Padding(6)))
+                    using (GraphicsPath focusPath = GraphicsPathHelper.RoundRect(focusRect, new Padding(6)))
                     using (Pen focusPen = new Pen(HoverUploadForeColor, 1))
                     {
                         e.Graphics.DrawPath(focusPen, focusPath);

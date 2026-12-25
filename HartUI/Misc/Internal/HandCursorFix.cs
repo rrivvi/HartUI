@@ -11,10 +11,10 @@ namespace HartUI.Misc.Internal
     {
         static HandCursorFix()
         {
-            EnableModernCursor();
+            TryEnableModernCursor();
         }
 
-        public static void EnableModernCursor()
+        public static void TryEnableModernCursor()
         {
             try
             {

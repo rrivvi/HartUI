@@ -216,7 +216,7 @@ namespace HartUI.Controls
             cr.Inflate(-1, -1);
             cr.Inflate(-(int)OutlineThickness, -(int)OutlineThickness);
 
-            using (GraphicsPath bg = GeneralHelper.RoundRect(cr, rounding - (int)OutlineThickness))
+            using (GraphicsPath bg = GraphicsPathHelper.RoundRect(cr, rounding - (int)OutlineThickness))
             using (SolidBrush bgBrush = new SolidBrush(Checked ? CheckedBackground : UncheckedBackground))
             {
                 e.Graphics.FillPath(bgBrush, bg);
@@ -241,7 +241,7 @@ namespace HartUI.Controls
                 Rectangle focusRect = ClientRectangle;
                 focusRect.Inflate(-1, -1);
 
-                using (GraphicsPath focusPath = GeneralHelper.RoundRect(focusRect, rounding))
+                using (GraphicsPath focusPath = GraphicsPathHelper.RoundRect(focusRect, rounding))
                 using (Pen focusPen = new Pen(Checked ? CheckedBackground : DrawingHelper.PrimaryColor, 2))
                 {
                     e.Graphics.DrawPath(focusPen, focusPath);

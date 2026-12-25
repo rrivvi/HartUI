@@ -427,7 +427,7 @@ namespace HartUI.Controls.Charts
                                 textSize.Width,
                                 textSize.Height);
 
-                            using (GraphicsPath popupPath = GeneralHelper.RoundRect(popupRect, (int)(popupRect.Height / 4f)))
+                            using (GraphicsPath popupPath = GraphicsPathHelper.RoundRect(popupRect, (int)(popupRect.Height / 4f)))
                             using (SolidBrush popupBrush = new SolidBrush(PopupBackground))
                             using (SolidBrush textBrush = new SolidBrush(PopupText))
                             {
@@ -582,7 +582,7 @@ namespace HartUI.Controls.Charts
             SizeF textSize = TextRenderer.MeasureText(popupText, Font);
 
             RectangleF popupRect = new RectangleF(popupLocation.X - textSize.Width / 2, popupLocation.Y - textSize.Height - 10, textSize.Width, textSize.Height + 1);
-            using (GraphicsPath popupPath = GeneralHelper.RoundRect(popupRect, (int)(popupRect.Height / 4)))
+            using (GraphicsPath popupPath = GraphicsPathHelper.RoundRect(popupRect, (int)(popupRect.Height / 4)))
             {
                 using (Region roundedRegion = new Region(popupPath))
                 {

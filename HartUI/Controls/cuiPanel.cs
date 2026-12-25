@@ -99,7 +99,7 @@ namespace HartUI.Controls
             modifiedCR.Width -= 1;
             modifiedCR.Height -= 1;
 
-            using (GraphicsPath roundBackground = GeneralHelper.RoundRect(modifiedCR, Rounding))
+            using (GraphicsPath roundBackground = GraphicsPathHelper.RoundRect(modifiedCR, Rounding))
             using (SolidBrush brush = new SolidBrush(PanelColor))
             using (Pen pen = new Pen(PanelOutlineColor, OutlineThickness))
             {

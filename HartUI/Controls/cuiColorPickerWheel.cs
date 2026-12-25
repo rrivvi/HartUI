@@ -8,8 +8,9 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+
 using static HartUI.Helpers.DrawingHelper;
-using static HartUI.Helpers.GeneralHelper;
+using static HartUI.Helpers.GeometryHelper;
 
 namespace HartUI.Controls
 {
@@ -69,50 +70,6 @@ namespace HartUI.Controls
             }
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        private static bool TryBarycentricCoords(PointF p, PointF a, PointF b, PointF c, out float w1, out float w2, out float w3)
-        {
-            BarycentricCoords(p, a, b, c, out w1, out w2, out w3);
-            return w1 >= 0f && w2 >= 0f && w3 >= 0f;
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        private static void HsvToArgb(double hue, double saturation, double value, byte alpha, out int argb)
-        {
-            if (saturation <= 0d)
-            {
-                int gray = ClampColor((int)Math.Round(value * 255d));
-                argb = unchecked((int)((uint)alpha << 24 | (uint)gray << 16 | (uint)gray << 8 | (uint)gray));
-                return;
-            }
-
-            hue %= 360d;
-            if (hue < 0d) hue += 360d;
-
-            double h = hue / 60d;
-            int sector = (int)h;
-            double f = h - sector;
-
-            double scaled = value * 255d;
-            int v = ClampColor((int)Math.Round(scaled));
-            int p = ClampColor((int)Math.Round(scaled * (1d - saturation)));
-            int q = ClampColor((int)Math.Round(scaled * (1d - saturation * f)));
-            int t = ClampColor((int)Math.Round(scaled * (1d - saturation * (1d - f))));
-
-            int r, g, b;
-            switch (sector)
-            {
-                case 0: r = v; g = t; b = p; break;
-                case 1: r = q; g = v; b = p; break;
-                case 2: r = p; g = v; b = t; break;
-                case 3: r = p; g = q; b = v; break;
-                case 4: r = t; g = p; b = v; break;
-                default: r = v; g = p; b = q; break;
-            }
-
-            argb = unchecked((int)((uint)alpha << 24 | (uint)r << 16 | (uint)g << 8 | (uint)b));
-        }
-
         #region hue ring & sat/val triangle
         private void GenerateHueBitmap()
         {
@@ -154,8 +111,7 @@ namespace HartUI.Controls
                             double angle = Math.Atan2(dy, dx) * RadToDeg;
                             if (angle < 0d) angle += 360d;
 
-                            HsvToArgb(angle, 1d, 1d, 255, out int argb);
-                            pixels[row + x] = argb;
+                            pixels[row + x] = HsvToArgb(angle, 1d, 1d, 255);
                         }
                     }
                 });
@@ -232,8 +188,7 @@ namespace HartUI.Controls
                             double value = w1 + w2;
                             double saturation = value > 0.0 ? w1 / value : 0.0;
 
-                            HsvToArgb(hue, saturation, value, 255, out int argb);
-                            pixels[row + x] = argb;
+                            pixels[row + x] = HsvToArgb(hue, saturation, value, 255);
                         }
                     }
                 }

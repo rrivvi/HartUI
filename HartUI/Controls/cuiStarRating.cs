@@ -197,7 +197,7 @@ namespace HartUI.Controls
                         float outerStarScale = (starWidth / 2f + focusStateMargin) / (starWidth / 2f);
                         float innerStarScale = (starWidth / 2f - focusStateMargin) / (starWidth / 2f);
 
-                        using (GraphicsPath outerStar = GeneralHelper.Star(
+                        using (GraphicsPath outerStar = GraphicsPathHelper.Star(
                             starLeft + starWidth / 2,
                             Height / 2,
                             starWidth / 2,
@@ -215,7 +215,7 @@ namespace HartUI.Controls
                         // Dont draw the inner star for the first star because itd look weird
                         if (lastFilledStar > 0 || (lastFilledStar <= 0 && currentStarState != 0))
                         {
-                            using (GraphicsPath innerStar = GeneralHelper.Star(
+                            using (GraphicsPath innerStar = GraphicsPathHelper.Star(
                                 starLeft + starWidth / 2,
                                 Height / 2,
                                 starWidth / 2,
@@ -243,7 +243,7 @@ namespace HartUI.Controls
                     }
                     else
                     {
-                        using (GraphicsPath starPath = GeneralHelper.Star(
+                        using (GraphicsPath starPath = GraphicsPathHelper.Star(
                                starLeft + starWidth / 2, Height / 2, starWidth / 2, starWidth / 3.8f, Rounding))
                         {
                             if (currentStarState == 2)

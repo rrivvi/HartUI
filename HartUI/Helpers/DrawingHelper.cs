@@ -19,7 +19,7 @@ namespace HartUI.Helpers
         static DrawingHelper()
         {
             PreloadedForms.TryPreloadForms();
-            HandCursorFix.EnableModernCursor();
+            HandCursorFix.TryEnableModernCursor();
             InputManager.TryInstallInputModalityFilter();
             refreshRateTimer = new Timer();
             SetTimerRefreshRate();
@@ -117,10 +117,16 @@ namespace HartUI.Helpers
 
         public static Color ColorFromHSV(double hue, double saturation, double value, byte alpha = 255)
         {
+            return Color.FromArgb(HsvToArgb(hue, saturation, value, alpha));
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static int HsvToArgb(double hue, double saturation, double value, byte alpha)
+        {
             if (saturation <= 0d)
             {
                 int gray = ClampColor((int)Math.Round(value * 255d));
-                return Color.FromArgb(alpha, gray, gray, gray);
+                return unchecked((int)((uint)alpha << 24 | (uint)gray << 16 | (uint)gray << 8 | (uint)gray));
             }
 
             hue %= 360d;
@@ -131,24 +137,23 @@ namespace HartUI.Helpers
             double f = h - sector;
 
             double scaled = value * 255d;
-            double p = scaled * (1d - saturation);
-            double q = scaled * (1d - saturation * f);
-            double t = scaled * (1d - saturation * (1d - f));
-
             int v = ClampColor((int)Math.Round(scaled));
-            int pi = ClampColor((int)Math.Round(p));
-            int qi = ClampColor((int)Math.Round(q));
-            int ti = ClampColor((int)Math.Round(t));
+            int p = ClampColor((int)Math.Round(scaled * (1d - saturation)));
+            int q = ClampColor((int)Math.Round(scaled * (1d - saturation * f)));
+            int t = ClampColor((int)Math.Round(scaled * (1d - saturation * (1d - f))));
 
+            int r, g, b;
             switch (sector)
             {
-                case 0: return Color.FromArgb(alpha, v, ti, pi);
-                case 1: return Color.FromArgb(alpha, qi, v, pi);
-                case 2: return Color.FromArgb(alpha, pi, v, ti);
-                case 3: return Color.FromArgb(alpha, pi, qi, v);
-                case 4: return Color.FromArgb(alpha, ti, pi, v);
-                default: return Color.FromArgb(alpha, v, pi, qi);
+                case 0: r = v; g = t; b = p; break;
+                case 1: r = q; g = v; b = p; break;
+                case 2: r = p; g = v; b = t; break;
+                case 3: r = p; g = q; b = v; break;
+                case 4: r = t; g = p; b = v; break;
+                default: r = v; g = p; b = q; break;
             }
+
+            return unchecked((int)((uint)alpha << 24 | (uint)r << 16 | (uint)g << 8 | (uint)b));
         }
 
         public static Color BlendColor(Color color, int target, double fraction)

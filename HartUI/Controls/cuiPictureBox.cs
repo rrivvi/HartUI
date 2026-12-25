@@ -276,7 +276,7 @@ namespace HartUI.Controls
             Rectangle rect = ClientRectangle;
             rect.Inflate(-1, -1);
 
-            using (GraphicsPath path = GeneralHelper.RoundRect(rect, Rounding))
+            using (GraphicsPath path = GraphicsPathHelper.RoundRect(rect, Rounding))
             {
                 e.Graphics.FillPath(cachedImageBrush, path);
 

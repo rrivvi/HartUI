@@ -101,7 +101,7 @@ namespace HartUI.Controls
 
             using (Pen borderPen = new Pen(privateBorderColor))
             using (SolidBrush textBrush = new SolidBrush(ForeColor))
-            using (GraphicsPath roundedPath = GeneralHelper.RoundRect(modifiedCR, Rounding))
+            using (GraphicsPath roundedPath = GraphicsPathHelper.RoundRect(modifiedCR, Rounding))
             using (SolidBrush backgroundBrush = new SolidBrush(BackColor))
             {
                 g.DrawPath(borderPen, roundedPath);

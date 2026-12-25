@@ -4,7 +4,9 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+
 using static HartUI.Helpers.WindowsHelper;
+
 using Color = System.Drawing.Color;
 using Pen = System.Drawing.Pen;
 
@@ -149,7 +151,7 @@ namespace HartUI.Components.Forms
                 }
 
                 Rectangle gradientRectangle = new Rectangle(0, 0, Width - 2, Height - 2);
-                using (GraphicsPath roundedRectangle = GeneralHelper.RoundRect(gradientRectangle, Rounding))
+                using (GraphicsPath roundedRectangle = GraphicsPathHelper.RoundRect(gradientRectangle, Rounding))
                 {
                     Rectangle subtractRectangle = gradientRectangle;
                     subtractRectangle.Offset(1, 1);
@@ -158,8 +160,8 @@ namespace HartUI.Components.Forms
                     Rectangle fillinoutlineRectangle = subtractRectangle;
                     fillinoutlineRectangle.Offset(-1, -1);
 
-                    using (GraphicsPath subtractPath = GeneralHelper.RoundRect(subtractRectangle, Rounding))
-                    using (GraphicsPath fillinoutlinePath = GeneralHelper.RoundRect(fillinoutlineRectangle, Rounding))
+                    using (GraphicsPath subtractPath = GraphicsPathHelper.RoundRect(subtractRectangle, Rounding))
+                    using (GraphicsPath fillinoutlinePath = GraphicsPathHelper.RoundRect(fillinoutlineRectangle, Rounding))
                     using (Pen BorderPen = new Pen(BorderColor))
                     {
                         backGraphics.SmoothingMode = SmoothingMode.AntiAlias;

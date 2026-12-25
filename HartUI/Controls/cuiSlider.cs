@@ -218,7 +218,7 @@ namespace HartUI.Controls
             UpdateThumbRectangle(out halfThumbSize);
 
             RectangleF trackRectangle = GetTrackRectangle(halfThumbSize);
-            using (GraphicsPath trackPath = GeneralHelper.RoundRect(trackRectangle, GetTrackCornerRadius(trackRectangle)))
+            using (GraphicsPath trackPath = GraphicsPathHelper.RoundRect(trackRectangle, GetTrackCornerRadius(trackRectangle)))
             using (SolidBrush trackBrush = new SolidBrush(TrackColor))
             {
                 e.Graphics.FillPath(trackBrush, trackPath);

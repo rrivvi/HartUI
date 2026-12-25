@@ -306,7 +306,7 @@ namespace HartUI.Controls
             Rectangle cr = ClientRectangle;
             cr.Inflate(-1, -1);
 
-            using (GraphicsPath roundBackground = GeneralHelper.RoundRect(cr, Rounding))
+            using (GraphicsPath roundBackground = GraphicsPathHelper.RoundRect(cr, Rounding))
             using (SolidBrush backgroundBrush = new SolidBrush(BackgroundColor))
             using (Pen pen = new Pen(OutlineColor, OutlineThickness))
             using (StringFormat centerText = new StringFormat { Alignment = StringAlignment.Center })
@@ -337,8 +337,8 @@ namespace HartUI.Controls
                 expandRect.Offset(-expandRect.Width / 2, expandRect.Height / 2);
 
                 using (GraphicsPath expandAvailable = isBrowsingOptions
-                           ? GeneralHelper.RoundTriangle(expandRect, 2, true)
-                           : GeneralHelper.RoundTriangle(expandRect, 2))
+                           ? GraphicsPathHelper.RoundTriangle(expandRect, 2, true)
+                           : GraphicsPathHelper.RoundTriangle(expandRect, 2))
                 {
                     g.FillPath(arrowBrush, expandAvailable);
                 }
@@ -350,7 +350,7 @@ namespace HartUI.Controls
                     focusRect.Width -= 1;
                     focusRect.Height -= 1;
 
-                    using (GraphicsPath focusPath = GeneralHelper.RoundRect(focusRect, Rounding))
+                    using (GraphicsPath focusPath = GraphicsPathHelper.RoundRect(focusRect, Rounding))
                     {
                         using (Pen insetBackgroundPen = new Pen(BackColor, 4))
                         {

@@ -471,7 +471,7 @@ namespace HartUI.Controls.Forms.Internal
                 if (isHover || isSelected)
                 {
                     using (SolidBrush hoverBrush = new SolidBrush(Color.FromArgb(32, 128, 128, 128)))
-                    using (GraphicsPath itemPath = Helpers.GeneralHelper.RoundRect(itemRect, new Padding(8)))
+                    using (GraphicsPath itemPath = Helpers.GraphicsPathHelper.RoundRect(itemRect, new Padding(8)))
                     {
                         g.FillPath(hoverBrush, itemPath);
                     }
@@ -482,7 +482,7 @@ namespace HartUI.Controls.Forms.Internal
                         selectedIndicator.Inflate(0, -9);
                         selectedIndicator.Width = 3;
 
-                        using (GraphicsPath selectedIndicatorPath = Helpers.GeneralHelper.RoundRect(selectedIndicator, new Padding(2)))
+                        using (GraphicsPath selectedIndicatorPath = Helpers.GraphicsPathHelper.RoundRect(selectedIndicator, new Padding(2)))
                         {
                             g.FillPath(Brushes.Gray, selectedIndicatorPath);
                         }
@@ -494,7 +494,7 @@ namespace HartUI.Controls.Forms.Internal
                     Rectangle focusRect = itemRect;
                     focusRect.Inflate(-1, -1);
 
-                    using (GraphicsPath focusPath = Helpers.GeneralHelper.RoundRect(focusRect, new Padding(8)))
+                    using (GraphicsPath focusPath = Helpers.GraphicsPathHelper.RoundRect(focusRect, new Padding(8)))
                     {
                         using (Pen insetBackgroundPen = new Pen(BackColor, 4))
                         {
@@ -538,7 +538,7 @@ namespace HartUI.Controls.Forms.Internal
             if (isOverflowing)
             {
                 using (SolidBrush scrollbarBrush = new SolidBrush(Color.FromArgb(96, 128, 128, 128)))
-                using (GraphicsPath scrollbarRoundedPath = Helpers.GeneralHelper.RoundRect(GetScrollbarRect(), 4))
+                using (GraphicsPath scrollbarRoundedPath = Helpers.GraphicsPathHelper.RoundRect(GetScrollbarRect(), 4))
                 {
                     g.FillPath(scrollbarBrush, scrollbarRoundedPath);
                 }

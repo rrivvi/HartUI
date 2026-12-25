@@ -174,7 +174,7 @@ namespace HartUI.Controls
             e.Graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
             e.Graphics.TextRenderingHint = TextRenderingHint.AntiAlias;
 
-            using (GraphicsPath roundBackground = GeneralHelper.RoundRect(ClientRectangle, Rounding))
+            using (GraphicsPath roundBackground = GraphicsPathHelper.RoundRect(ClientRectangle, Rounding))
             {
                 float filledPercent = MaxValue == MinValue
                     ? 0f
@@ -194,7 +194,7 @@ namespace HartUI.Controls
 
                 if (foreRect.Width > 0 && foreRect.Height > 0)
                 {
-                    using (GraphicsPath graphicsPath = GeneralHelper.RoundRect(
+                    using (GraphicsPath graphicsPath = GraphicsPathHelper.RoundRect(
                         new Rectangle((int)foreRect.X, (int)foreRect.Y, (int)Math.Ceiling(foreRect.Width), (int)Math.Ceiling(foreRect.Height)),
                         Rounding))
                     using (SolidBrush brush = new SolidBrush(Foreground))

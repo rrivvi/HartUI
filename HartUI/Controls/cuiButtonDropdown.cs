@@ -209,8 +209,8 @@ namespace HartUI.Controls
 
             using (SolidBrush arrowBrush = new SolidBrush(ForeColor))
             using (GraphicsPath expandPath = isBrowsingOptions
-                       ? GeneralHelper.RoundTriangle(expandRect, 2, true)
-                       : GeneralHelper.RoundTriangle(expandRect, 2))
+                       ? GraphicsPathHelper.RoundTriangle(expandRect, 2, true)
+                       : GraphicsPathHelper.RoundTriangle(expandRect, 2))
             {
                 e.Graphics.FillPath(arrowBrush, expandPath);
             }

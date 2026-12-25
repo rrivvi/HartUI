@@ -274,7 +274,7 @@ namespace HartUI.Controls
                     // current step
                     if (i == TasksProgress - 1)
                     {
-                        RoundedItemPath = GeneralHelper.RoundRect(
+                        RoundedItemPath = GraphicsPathHelper.RoundRect(
                             MakeRect(itemPrimary + (halfPenThickness / 2) + 1, penThicknessCompensation + 1, actualItemSize - halfPenThickness - 2),
                             tempRounding - penThicknessCompensation / 2 - 1);
 
@@ -294,7 +294,7 @@ namespace HartUI.Controls
                         // save rect for later in case drawing symbols
                         Rectangle tempRect = MakeRect(itemPrimary, penThicknessCompensation, actualItemSize);
 
-                        RoundedItemPath = GeneralHelper.RoundRect(tempRect, tempRounding);
+                        RoundedItemPath = GraphicsPathHelper.RoundRect(tempRect, tempRounding);
                         e.Graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
                         e.Graphics.FillPath(trackBrush, RoundedItemPath);
 
@@ -303,7 +303,7 @@ namespace HartUI.Controls
                         {
                             tempRect.Inflate(0, -1);
                             tempRect.Inflate(-(actualItemSize / 10), -(actualItemSize / 10));
-                            using (GraphicsPath checkmarkGP = GeneralHelper.Checkmark(tempRect))
+                            using (GraphicsPath checkmarkGP = GraphicsPathHelper.Checkmark(tempRect))
                             using (Pen p = new Pen(BackColor, actualItemSize / 8) { EndCap = LineCap.Round, StartCap = LineCap.Round })
                             {
                                 e.Graphics.DrawPath(p, checkmarkGP);
@@ -318,7 +318,7 @@ namespace HartUI.Controls
                     // steps yet to be completed
                     else
                     {
-                        RoundedItemPath = GeneralHelper.RoundRect(
+                        RoundedItemPath = GraphicsPathHelper.RoundRect(
                             MakeRect(itemPrimary, penThicknessCompensation, actualItemSize),
                             tempRounding);
 

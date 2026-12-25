@@ -548,13 +548,13 @@ namespace HartUI.Controls
                     modifiedCR.X += 1;
                     modifiedCR.Y += 1;
 
-                    roundBackground = GeneralHelper.RoundRect(modifiedCR, Rounding);
+                    roundBackground = GraphicsPathHelper.RoundRect(modifiedCR, Rounding);
                     e.Graphics.FillPath(privateBrush, roundBackground);
                     e.Graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Default;
                 }
                 else
                 {
-                    roundBackground = GeneralHelper.RoundRect(modifiedCR, Rounding);
+                    roundBackground = GraphicsPathHelper.RoundRect(modifiedCR, Rounding);
                     e.Graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Default;
                     e.Graphics.FillPath(privateBrush, roundBackground);
                     e.Graphics.DrawPath(privatePen, roundBackground);
@@ -562,7 +562,7 @@ namespace HartUI.Controls
             }
             else
             {
-                roundBackground = GeneralHelper.RoundRect(modifiedCR, Rounding);
+                roundBackground = GraphicsPathHelper.RoundRect(modifiedCR, Rounding);
                 e.Graphics.FillPath(privateBrush, roundBackground);
             }
 
@@ -576,7 +576,7 @@ namespace HartUI.Controls
                 focusRect.Width -= 1;
                 focusRect.Height -= 1;
 
-                using (GraphicsPath focusPath = GeneralHelper.RoundRect(focusRect, Rounding))
+                using (GraphicsPath focusPath = GraphicsPathHelper.RoundRect(focusRect, Rounding))
                 {
                     using (Pen insetBackgroundPen = new Pen(BackColor, 4))
                     {

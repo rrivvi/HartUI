@@ -772,7 +772,7 @@ namespace HartUI.Controls
             cr.Height -= 1;
 
             using (Brush bgBrush = new SolidBrush(BackColor))
-            using (GraphicsPath path2 = GeneralHelper.RoundRect(cr, Rounding))
+            using (GraphicsPath path2 = GraphicsPathHelper.RoundRect(cr, Rounding))
             using (Brush itemBrush = new SolidBrush(BackgroundColor))
             using (Pen bgPen = new Pen(OutlineColor, OutlineThickness))
             {
@@ -845,7 +845,7 @@ namespace HartUI.Controls
                                 Rectangle focusRect = itemRect;
                                 focusRect.Inflate(-1, -1);
 
-                                using (GraphicsPath focusPath = GeneralHelper.RoundRect(focusRect, ItemRounding > 0 ? ItemRounding : 4))
+                                using (GraphicsPath focusPath = GraphicsPathHelper.RoundRect(focusRect, ItemRounding > 0 ? ItemRounding : 4))
                                 using (Pen focusPen = new Pen(ItemHoverForegroundColor, 1))
                                 {
                                     g.DrawPath(focusPen, focusPath);
@@ -855,7 +855,7 @@ namespace HartUI.Controls
 
                         if (ItemRounding > 0)
                         {
-                            using (GraphicsPath itemPath = GeneralHelper.RoundRect(itemRect, ItemRounding))
+                            using (GraphicsPath itemPath = GraphicsPathHelper.RoundRect(itemRect, ItemRounding))
                             {
                                 g.FillPath(itemBackgroundBrush, itemPath);
                             }
@@ -871,7 +871,7 @@ namespace HartUI.Controls
                     if (isOverflowing)
                     {
                         using (SolidBrush scrollbarBrush = new SolidBrush(Color.FromArgb(96, 128, 128, 128)))
-                        using (GraphicsPath scrollbarPath = GeneralHelper.RoundRect(GetScrollbarRect(), 4))
+                        using (GraphicsPath scrollbarPath = GraphicsPathHelper.RoundRect(GetScrollbarRect(), 4))
                         {
                             g.FillPath(scrollbarBrush, scrollbarPath);
                         }

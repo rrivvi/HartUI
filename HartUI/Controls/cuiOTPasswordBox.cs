@@ -250,7 +250,7 @@ namespace HartUI.Controls
                 {
                     Rectangle boxRectangle = new Rectangle(currentPosition, 0, Height - 1, Height - 1);
 
-                    using (GraphicsPath gp = GeneralHelper.RoundRect(boxRectangle, Rounding))
+                    using (GraphicsPath gp = GraphicsPathHelper.RoundRect(boxRectangle, Rounding))
                     {
                         if (i == highlightIndex && Focused)
                         {

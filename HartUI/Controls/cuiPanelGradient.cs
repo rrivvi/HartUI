@@ -145,7 +145,7 @@ namespace HartUI.Controls
             Rectangle modifiedCR = ClientRectangle;
             modifiedCR.Inflate(-1, -1);
 
-            using (GraphicsPath roundBackground = Helpers.GeneralHelper.RoundRect(modifiedCR, Rounding))
+            using (GraphicsPath roundBackground = Helpers.GraphicsPathHelper.RoundRect(modifiedCR, Rounding))
             {
                 using (Pen br = new Pen(BackColor))
                 using (LinearGradientBrush brush = new LinearGradientBrush(

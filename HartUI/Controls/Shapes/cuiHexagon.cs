@@ -97,7 +97,7 @@ namespace HartUI.Controls.Shapes
 
             modifiedCR.Inflate(-OutlineThickness, -OutlineThickness);
 
-            using (GraphicsPath hexagonPath = GeneralHelper.RoundHexagon(modifiedCR, Rounding))
+            using (GraphicsPath hexagonPath = GraphicsPathHelper.RoundHexagon(modifiedCR, Rounding))
             using (SolidBrush panelBrush = new SolidBrush(PanelColor))
             using (Pen outlinePen = new Pen(OutlineColor, OutlineThickness))
             {
