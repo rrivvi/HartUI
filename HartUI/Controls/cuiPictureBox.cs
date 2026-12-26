@@ -277,22 +277,22 @@ namespace HartUI.Controls
             Invalidate();
         }
 
-        // TODO: draw outline unconditionally + fix TL sizing
         protected override void OnPaint(PaintEventArgs e)
         {
-            if (cachedImageBrush == null)
-                return;
-
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
             e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
             e.Graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
 
             Rectangle rect = ClientRectangle;
-            rect.Inflate(-1, -1);
+            rect.Width -= 1;
+            rect.Height -= 1;
 
             using (GraphicsPath path = GraphicsPathHelper.RoundRect(rect, Rounding))
             {
-                e.Graphics.FillPath(cachedImageBrush, path);
+                if (cachedImageBrush != null)
+                {
+                    e.Graphics.FillPath(cachedImageBrush, path);
+                }
 
                 if (OutlineThickness > 0 && PanelOutlineColor != Color.Empty)
                 {
