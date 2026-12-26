@@ -6,6 +6,9 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Windows.Forms;
+
+using static HartUI.Helpers.DrawingHelper;
+
 using Image = System.Drawing.Image;
 
 namespace HartUI.Controls
@@ -597,7 +600,7 @@ namespace HartUI.Controls
                         e.Graphics.DrawPath(insetBackgroundPen, focusPath);
                     }
 
-                    using (Pen focusPen = new Pen(Checked ? renderedBackgroundColor : renderedForeColor, 1))
+                    using (Pen focusPen = new Pen(Checked ? renderedBackgroundColor : FurthestColor(renderedBackgroundColor, renderedForeColor, BackColor), 1))
                     {
                         e.Graphics.DrawPath(focusPen, focusPath);
                     }

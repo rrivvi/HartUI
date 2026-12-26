@@ -1,6 +1,5 @@
 ﻿using HartUI.Helpers;
 using HartUI.Misc.Internal;
-using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -15,14 +14,8 @@ namespace HartUI.Controls
         public cuiPanel()
         {
             DoubleBuffered = true;
-            SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, true);
+            SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.SupportsTransparentBackColor | ControlStyles.ResizeRedraw, true);
             TabStop = false;
-        }
-
-        protected override void OnResize(EventArgs eventargs)
-        {
-            base.OnResize(eventargs);
-            Invalidate();
         }
 
         private Color privatePanelColor = Color.White;

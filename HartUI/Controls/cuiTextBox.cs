@@ -57,6 +57,7 @@ namespace HartUI.Controls
         public cuiTextBox()
         {
             InitializeComponent();
+            SetStyle(ControlStyles.ResizeRedraw, true);
             base.BackColor = Color.Empty;
             ForeColor = Color.Gray;
             Multiline = false;

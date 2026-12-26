@@ -183,6 +183,23 @@ namespace HartUI.Helpers
             return ColorFromHSV(hue, saturation, value, color.A);
         }
 
+        public static Color FurthestColor(Color c1, Color c2, Color target)
+        {
+            return ColorDistance(c1, target) > ColorDistance(c2, target) ? c1 : c2;
+        }
+
+        private static int ColorDistance(Color a, Color b)
+        {
+            int diffRed = a.R - b.R;
+            int diffGreen = a.G - b.G;
+            int diffBlue = a.B - b.B;
+
+            int rmean = (a.R + b.R) >> 1;
+
+            // weighted squared rgb distance
+            return ((512 + rmean) * diffRed * diffRed) + (1024 * diffGreen * diffGreen) + ((767 - rmean) * diffBlue * diffBlue);
+        }
+
         public static class Imaging
         {
             public static ImageAttributes CreateTintImageAttributes(Color tintColor)

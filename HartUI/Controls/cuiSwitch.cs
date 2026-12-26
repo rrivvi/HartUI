@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
+
 using static HartUI.Helpers.DrawingHelper;
 
 namespace HartUI.Controls
@@ -250,8 +251,12 @@ namespace HartUI.Controls
                 focusRect.Inflate(-1, -1);
 
                 using (GraphicsPath focusPath = GraphicsPathHelper.RoundRect(focusRect, rounding))
-                using (Pen focusPen = new Pen(Checked ? CheckedBackground : DrawingHelper.PrimaryColor, 2))
+                using (Pen focusPen = new Pen(BackColor, 4))
                 {
+                    e.Graphics.DrawPath(focusPen, focusPath);
+
+                    focusPen.Width = 1;
+                    focusPen.Color = FurthestColor(CheckedBackground, CheckedForeground, BackColor);
                     e.Graphics.DrawPath(focusPen, focusPath);
                 }
             }
