@@ -3,13 +3,8 @@ using System.Windows.Forms;
 
 namespace HartUI.Controls.Internal
 {
-    internal partial class DigitsOnlyFormattedTextBox : TextBox
+    internal class DigitsOnlyFormattedTextBox : TextBox
     {
-        public DigitsOnlyFormattedTextBox()
-        {
-            InitializeComponent();
-        }
-
         // Can be extended into a general formatted textbox later
         private const int MaxDigits = 19;
         private const int WM_PASTE = 0x0302;

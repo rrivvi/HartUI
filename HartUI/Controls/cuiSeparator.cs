@@ -9,11 +9,12 @@ namespace HartUI.Controls
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [Description("Also called a Divider, separate content from each other")]
     [ToolboxBitmap(typeof(SplitContainer))]
-    public partial class cuiSeparator : UserControl
+    public class cuiSeparator : Control
     {
         public cuiSeparator()
         {
-            InitializeComponent();
+            SetStyle(ControlStyles.UserPaint | ControlStyles.SupportsTransparentBackColor | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
+            Size = new Size(604, 41);
             ForeColor = Color.FromArgb(128, 128, 128, 128);
             TabStop = false;
         }

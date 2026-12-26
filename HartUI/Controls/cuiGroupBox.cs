@@ -9,12 +9,11 @@ namespace HartUI.Controls
 {
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [ToolboxBitmap(typeof(GroupBox))]
-    public partial class cuiGroupBox : Panel
+    public class cuiGroupBox : Panel
     {
         public cuiGroupBox()
         {
-            InitializeComponent();
-            SetStyle(ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.AllPaintingInWmPaint, true);
+            SetStyle(ControlStyles.UserPaint | ControlStyles.SupportsTransparentBackColor | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
             Content = "Group Box";
             TabStop = false;
         }

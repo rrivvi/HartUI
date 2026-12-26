@@ -8,11 +8,11 @@ using System.Windows.Forms;
 namespace HartUI.Controls.Shapes
 {
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
-    public partial class cuiEllipse : UserControl
+    public class cuiEllipse : Control
     {
         public cuiEllipse()
         {
-            InitializeComponent();
+            SetStyle(ControlStyles.UserPaint | ControlStyles.SupportsTransparentBackColor | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
             TabStop = false;
         }
 

@@ -12,7 +12,7 @@ namespace HartUI.Controls
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [Description("Loading spinner animated control")]
     [ToolboxBitmap(typeof(BackgroundWorker))]
-    public partial class cuiSpinner : Control
+    public class cuiSpinner : Control
     {
         private readonly Timer animationTimer = new Timer();
         private readonly Stopwatch stopwatch = new Stopwatch();
@@ -32,7 +32,7 @@ namespace HartUI.Controls
 
         public cuiSpinner()
         {
-            InitializeComponent();
+            Size = new Size(60, 60);
 
             DoubleBuffered = true;
             TabStop = false;
@@ -71,8 +71,6 @@ namespace HartUI.Controls
                 animationTimer.Dispose();
 
                 stopwatch.Stop();
-
-                components?.Dispose();
             }
 
             base.Dispose(disposing);

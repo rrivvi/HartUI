@@ -9,11 +9,11 @@ using System.Windows.Forms;
 namespace HartUI.Controls.Shapes
 {
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
-    public partial class cuiHexagon : UserControl
+    public class cuiHexagon : Control
     {
         public cuiHexagon()
         {
-            InitializeComponent();
+            SetStyle(ControlStyles.UserPaint | ControlStyles.SupportsTransparentBackColor | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
             TabStop = false;
         }
 

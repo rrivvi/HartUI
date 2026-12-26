@@ -10,11 +10,10 @@ namespace HartUI.Controls
 {
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [Description("Show progress step-by-step to the user")]
-    public partial class cuiProgressTrackerHorizontal : Control
+    public class cuiProgressTrackerHorizontal : Control
     {
         public cuiProgressTrackerHorizontal()
         {
-            InitializeComponent();
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.OptimizedDoubleBuffer, true);
             Size = DefaultControlSize;
             TabStop = false;

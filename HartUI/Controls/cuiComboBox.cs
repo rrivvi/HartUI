@@ -13,7 +13,7 @@ namespace HartUI.Controls
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [DefaultEvent("SelectedIndexChanged")]
     [ToolboxBitmap(typeof(ComboBox))]
-    public partial class cuiComboBox : UserControl
+    public class cuiComboBox : Control
     {
         private int privateSelectedIndex = -1;
 
@@ -106,9 +106,21 @@ namespace HartUI.Controls
 
         public cuiComboBox()
         {
-            InitializeComponent();
-            SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint, true);
+            Size = new Size(169, 45);
+            SetStyle(ControlStyles.UserPaint | ControlStyles.SupportsTransparentBackColor | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
             ForeColor = Color.Gray;
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                isBrowsingOptions = false;
+                PreloadedForms.ComboBoxDropDownForm.LostFocus -= ComboBoxDropDownForm_LostFocus;
+                PreloadedForms.ComboBoxDropDownForm.SelectedItemChanged -= DropDown_SelectedItemChanged;
+            }
+
+            base.Dispose(disposing);
         }
 
         private Color privateBackgroundColor = Color.FromArgb(255, 255, 255);

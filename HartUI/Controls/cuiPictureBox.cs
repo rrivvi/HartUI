@@ -12,13 +12,23 @@ namespace HartUI.Controls
 {
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [ToolboxBitmap(typeof(PictureBox))]
-    public partial class cuiPictureBox : UserControl
+    public class cuiPictureBox : Control
     {
         public cuiPictureBox()
         {
-            InitializeComponent();
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer, true);
             TabStop = false;
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                DisposeCache();
+                transformMatrix?.Dispose();
+            }
+
+            base.Dispose(disposing);
         }
 
         private Image privateContent = null;
@@ -205,6 +215,9 @@ namespace HartUI.Controls
             if (cachedImageBrush == null || cachedImage == null)
                 return;
 
+            if (Width <= 0 || Height <= 0)
+                return;
+
             transformMatrix.Reset();
 
             float scaleX, scaleY;
@@ -264,6 +277,7 @@ namespace HartUI.Controls
             Invalidate();
         }
 
+        // TODO: draw outline unconditionally + fix TL sizing
         protected override void OnPaint(PaintEventArgs e)
         {
             if (cachedImageBrush == null)

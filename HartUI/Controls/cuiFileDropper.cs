@@ -15,7 +15,7 @@ namespace HartUI.Controls
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [Description("Lets the user select a file or drop it onto the control")]
     [DefaultEvent("FileDropped")]
-    public partial class cuiFileDropper : Control
+    public class cuiFileDropper : Control
     {
         private bool hover = false;
         private readonly StringFormat sf = new StringFormat() { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
@@ -123,7 +123,6 @@ namespace HartUI.Controls
 
         public cuiFileDropper()
         {
-            InitializeComponent();
             AllowDrop = true;
             ForeColor = Color.Gray;
             Cursor = Cursors.Hand;

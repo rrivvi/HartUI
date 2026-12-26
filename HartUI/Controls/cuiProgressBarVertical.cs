@@ -4,7 +4,7 @@ using System.Windows.Forms;
 namespace HartUI.Controls
 {
     [ToolboxBitmap(typeof(ProgressBar))]
-    public partial class cuiProgressBarVertical : cuiProgressBarHorizontal
+    public class cuiProgressBarVertical : cuiProgressBarHorizontal
     {
         public cuiProgressBarVertical() : base()
         {

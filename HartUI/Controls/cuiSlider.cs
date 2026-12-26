@@ -11,11 +11,11 @@ namespace HartUI.Controls
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [ToolboxBitmap(typeof(TrackBar))]
     [DefaultEvent("ValueChanged")]
-    public partial class cuiSlider : UserControl
+    public class cuiSlider : Control
     {
         public cuiSlider()
         {
-            InitializeComponent();
+            Size = new Size(228, 24);
             DoubleBuffered = true;
             SetStyle(ControlStyles.UserPaint, true);
             SetStyle(ControlStyles.AllPaintingInWmPaint, true);

@@ -12,7 +12,7 @@ namespace HartUI.Controls
     [Description("Bring back resizing for FormBorderStyle.None forms")]
     [ToolboxBitmap(typeof(Form))]
 
-    public partial class cuiResizeGrip : UserControl
+    public class cuiResizeGrip : Control
     {
         Point lastMousePoint = new Point(-1, -1);
         Form privateTargetForm;
@@ -73,8 +73,6 @@ namespace HartUI.Controls
 
         public cuiResizeGrip()
         {
-            InitializeComponent();
-
             Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             dragTimer.Tick += DragTimer_Tick;
             Size = new Size(24, 24);
@@ -88,6 +86,16 @@ namespace HartUI.Controls
             {
                 dragTimer.Interval = 10000 / Helpers.DrawingHelper.GetHighestRefreshRate();
             };
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                cachedGripPath?.Dispose();
+            }
+
+            base.Dispose(disposing);
         }
 
         private void DragTimer_Tick(object sender, EventArgs e)

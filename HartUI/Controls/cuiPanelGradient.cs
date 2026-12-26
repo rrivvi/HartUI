@@ -9,11 +9,10 @@ namespace HartUI.Controls
 {
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [Description("cuiPanel with a gradient instead")]
-    public partial class cuiPanelGradient : Panel
+    public class cuiPanelGradient : Panel
     {
         public cuiPanelGradient()
         {
-            InitializeComponent();
             DoubleBuffered = true;
             SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
             TabStop = false;

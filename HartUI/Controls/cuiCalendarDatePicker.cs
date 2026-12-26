@@ -10,12 +10,10 @@ namespace HartUI.Controls
     [Description("Allows the user to select a date with the custom HartUI date picker form")]
     [ToolboxBitmap(typeof(Button))]
     [DefaultEvent("DateChanged")]
-    public partial class cuiCalendarDatePicker : cuiButton
+    public class cuiCalendarDatePicker : cuiButton
     {
         public cuiCalendarDatePicker()
         {
-            InitializeComponent();
-
             ForeColor = Color.Gray;
             Size = new Size(153, 45);
             OutlineThickness = 1.5f;
@@ -26,6 +24,19 @@ namespace HartUI.Controls
             PressedImageTint = Color.Gray;
 
             Content = DateTime.Now.Date;
+        }
+
+        // cuiButton keeps Text for its `Content` property's "compatibility" with winforms idioms, but problem is that Text and Content are both serialized
+        // and in this case this meant Text was serialized after Content
+        // this is a temporary fix and should be dealt with later
+        // TODO: start using standard winforms naming conventions instead of mimicking WPF like CuoreUI tried to
+        [Browsable(false)]
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public new string Text
+        {
+            get => base.Text;
+            set { }
         }
 
         [Browsable(false)]

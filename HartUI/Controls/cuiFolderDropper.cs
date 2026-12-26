@@ -9,11 +9,10 @@ namespace HartUI.Controls
 {
     [Description("Lets the user select a folder or drop it onto the control")]
     [DefaultEvent("FolderDropped")]
-    public partial class cuiFolderDropper : cuiFileDropper
+    public class cuiFolderDropper : cuiFileDropper
     {
         public cuiFolderDropper()
         {
-            InitializeComponent();
             AllowDrop = true;
             ForeColor = Color.Gray;
             Cursor = Cursors.Hand;

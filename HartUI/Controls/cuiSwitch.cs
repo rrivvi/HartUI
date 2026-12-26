@@ -14,7 +14,7 @@ namespace HartUI.Controls
     [Description("Modern take on the checkbox")]
     [ToolboxBitmap(typeof(ProgressBar))]
     [DefaultEvent("CheckedChanged")]
-    public partial class cuiSwitch : UserControl
+    public class cuiSwitch : Control
     {
         private const int Duration = 350;
 
@@ -31,8 +31,6 @@ namespace HartUI.Controls
 
         public cuiSwitch()
         {
-            InitializeComponent();
-
             DoubleBuffered = true;
             SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
 
@@ -46,6 +44,16 @@ namespace HartUI.Controls
                 Interval = LazyTimeDelta
             };
             animationTimer.Tick += AnimationTick;
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                animationTimer?.Dispose();
+            }
+
+            base.Dispose(disposing);
         }
 
         private void AnimationTick(object sender, EventArgs e)

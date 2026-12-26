@@ -5,12 +5,8 @@ using System.Linq;
 namespace HartUI.Controls
 {
     [Description("Show progress step-by-step to the user")]
-    public partial class cuiProgressTrackerVertical : cuiProgressTrackerHorizontal
+    public class cuiProgressTrackerVertical : cuiProgressTrackerHorizontal
     {
-        public cuiProgressTrackerVertical() : base()
-        {
-        }
-
         protected override Size DefaultControlSize => new Size(58, 480);
 
         private string longestString = "Task1";

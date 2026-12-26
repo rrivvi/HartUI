@@ -13,7 +13,7 @@ namespace HartUI.Controls
 {
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [ToolboxBitmap(typeof(ListBox))]
-    public partial class cuiListbox : Control
+    public class cuiListbox : Control
     {
         public cuiListbox()
         {
@@ -33,10 +33,23 @@ namespace HartUI.Controls
             ForeColor = Color.FromArgb(84, 84, 84);
             SelectionMode = SelectionMode.One;
 
-            InitializeComponent();
+            MouseLeave += cuiListbox_MouseLeave;
 
             autoScrollTimer = new Timer { Interval = autoScrollInterval };
             autoScrollTimer.Tick += AutoScrollTimer_Tick;
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                MouseLeave -= cuiListbox_MouseLeave;
+                hookedParent.BackColorChanged -= HandleParentBackColorChanged;
+                hookedParent = null;
+                autoScrollTimer?.Stop();
+                autoScrollTimer?.Dispose();
+            }
+            base.Dispose(disposing);
         }
 
         public override Color BackColor

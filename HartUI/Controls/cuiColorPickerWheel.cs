@@ -17,7 +17,7 @@ namespace HartUI.Controls
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [Description("HSV Color picker wheel, triangle inside")]
     [DefaultEvent("SelectedColor")]
-    public partial class cuiColorPickerWheel : UserControl
+    public class cuiColorPickerWheel : Control
     {
         private Bitmap privateHueBitmap;
         private Bitmap privateTriangleBitmap;
@@ -33,7 +33,6 @@ namespace HartUI.Controls
 
         public cuiColorPickerWheel()
         {
-            InitializeComponent();
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, true);
             SetStyle(ControlStyles.ResizeRedraw, false);
         }
@@ -48,6 +47,17 @@ namespace HartUI.Controls
             privateTriangleBitmap = null;
             UpdateClickedRectangleFromColor();
             Invalidate();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                privateHueBitmap?.Dispose();
+                privateTriangleBitmap?.Dispose();
+            }
+
+            base.Dispose(disposing);
         }
 
         private int privateWheelThickness = 16;
@@ -689,9 +699,9 @@ namespace HartUI.Controls
         [Description("Any change in hue, brightness or saturation will invoke this event.")]
         public event EventHandler ContentChanged;
 
-        protected override void OnLoad(EventArgs e)
+        protected override void OnCreateControl()
         {
-            base.OnLoad(e);
+            base.OnCreateControl();
 
             ColorToHSV(privateContent, out double h, out double s, out double v);
 

@@ -12,10 +12,11 @@ namespace HartUI.Controls
 {
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [ToolboxBitmap(typeof(TabControl))]
-    public partial class cuiTabControl : UserControl
+    public class cuiTabControl : Control
     {
         private bool hoveringInteractive = false;
         private bool showKeyboardFocus = InputManager.LastInputWasKeyboard;
+        private Timer scrollbarTimer;
         protected List<TabPage> pages = new List<TabPage>();
 
         [Category("HartUI")]
@@ -60,7 +61,12 @@ namespace HartUI.Controls
 
         public cuiTabControl()
         {
-            InitializeComponent();
+            scrollbarTimer = new Timer();
+            scrollbarTimer.Enabled = true;
+            scrollbarTimer.Interval = 32;
+
+            Size = new Size(500, 300);
+
             DoubleBuffered = true;
             SetStyle(ControlStyles.AllPaintingInWmPaint |
                      ControlStyles.OptimizedDoubleBuffer |
@@ -71,6 +77,21 @@ namespace HartUI.Controls
             MouseDown += tb_MouseDown;
             MouseUp += tb_MouseUp;
             MouseMove += tb_MouseMove;
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                foreach (TabPage page in pages)
+                {
+                    page.Dispose();
+                }
+
+                pages.Clear();
+            }
+
+            base.Dispose(disposing);
         }
 
         [Category("HartUI")]

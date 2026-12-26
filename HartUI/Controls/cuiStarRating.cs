@@ -12,12 +12,12 @@ namespace HartUI.Controls
     [Description("Select a rating in stars")]
     [ToolboxBitmap(typeof(ToolTip))]
     [DefaultEvent("RatingChanged")]
-    public partial class cuiStarRating : Control
+    public class cuiStarRating : Control
     {
         public cuiStarRating()
         {
             DoubleBuffered = true;
-            SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
             Size = new Size(150, 28);
         }
 

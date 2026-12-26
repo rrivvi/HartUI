@@ -13,7 +13,7 @@ namespace HartUI.Controls
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [ToolboxBitmap(typeof(Button))]
     [DefaultEvent("Click")]
-    public partial class cuiButton : UserControl
+    public class cuiButton : Control
     {
         public static class ButtonStates
         {
@@ -24,12 +24,26 @@ namespace HartUI.Controls
 
         public cuiButton()
         {
-            InitializeComponent();
+            Cursor = Cursors.Hand;
+            Size = new Size(153, 45);
             DoubleBuffered = true;
             ForeColor = Color.Black;
             Font = new Font("Microsoft Sans Serif", 9.75f);
-            SetStyle(ControlStyles.ResizeRedraw, true);
+            SetStyle(ControlStyles.UserPaint | ControlStyles.SupportsTransparentBackColor | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
             Padding = new Padding(12);
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                imageAttributes?.Dispose();
+                stringFormat?.Dispose();
+                privateBrush?.Dispose();
+                privatePen?.Dispose();
+            }
+
+            base.Dispose(disposing);
         }
 
         bool showKeyboardFocus = InputManager.LastInputWasKeyboard;

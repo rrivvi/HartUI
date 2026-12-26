@@ -13,13 +13,8 @@ namespace HartUI.Controls
     [Description("Unchecks other group buttons in the same Parent when pressed")]
     [ToolboxBitmap(typeof(Button))]
     [DefaultEvent("ItemClicked")]
-    public partial class cuiButtonDropdown : cuiButton
+    public class cuiButtonDropdown : cuiButton
     {
-        public cuiButtonDropdown()
-        {
-            InitializeComponent();
-        }
-
         [Browsable(false)]
         [EditorBrowsable(EditorBrowsableState.Never)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]

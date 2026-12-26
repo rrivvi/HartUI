@@ -11,13 +11,12 @@ namespace HartUI.Controls
 {
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [ToolboxBitmap(typeof(ProgressBar))]
-    public partial class cuiProgressBarHorizontal : UserControl
+    public class cuiProgressBarHorizontal : Control
     {
         public cuiProgressBarHorizontal()
         {
-            InitializeComponent();
+            Size = new Size(150, 16);
             DoubleBuffered = true;
-            AutoScaleMode = AutoScaleMode.None;
             SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
             TabStop = false;
         }

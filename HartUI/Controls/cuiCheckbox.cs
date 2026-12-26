@@ -11,12 +11,10 @@ namespace HartUI.Controls
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [ToolboxBitmap(typeof(CheckBox))]
     [DefaultEvent("CheckedChanged")]
-    public partial class cuiCheckbox : Control
+    public class cuiCheckbox : Control
     {
         public cuiCheckbox()
         {
-            InitializeComponent();
-
             Size = new Size(90, 16);
             MinimumSize = new Size(16, 16);
 

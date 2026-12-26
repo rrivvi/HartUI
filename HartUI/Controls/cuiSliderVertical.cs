@@ -6,11 +6,11 @@ namespace HartUI.Controls
 {
     [ToolboxBitmap(typeof(TrackBar))]
     [DefaultEvent("ValueChanged")]
-    public partial class cuiSliderVertical : cuiSlider
+    public class cuiSliderVertical : cuiSlider
     {
         public cuiSliderVertical()
         {
-            InitializeComponent();
+            Size = new Size(24, 228);
         }
 
         private bool privateUpsideDown = false;

@@ -10,15 +10,13 @@ namespace HartUI.Controls
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [Description("Label with more alignment settings and RegEx parsing")]
     [ToolboxBitmap(typeof(Label))]
-    public partial class cuiLabel : UserControl
+    public class cuiLabel : Control
     {
         public cuiLabel()
         {
-            InitializeComponent();
+            Size = new Size(210, 47);
             DoubleBuffered = true;
-            AutoScaleMode = AutoScaleMode.None;
-            SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
-            SetStyle(ControlStyles.ResizeRedraw, true);
+            SetStyle(ControlStyles.UserPaint | ControlStyles.SupportsTransparentBackColor | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
             TabStop = false;
         }
 

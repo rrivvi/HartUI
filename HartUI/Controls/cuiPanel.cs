@@ -10,11 +10,10 @@ namespace HartUI.Controls
 {
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [ToolboxBitmap(typeof(Panel))]
-    public partial class cuiPanel : Panel
+    public class cuiPanel : Panel
     {
         public cuiPanel()
         {
-            InitializeComponent();
             DoubleBuffered = true;
             SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, true);
             TabStop = false;

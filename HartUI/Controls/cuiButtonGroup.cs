@@ -8,13 +8,8 @@ namespace HartUI.Controls
     [Description("Unchecks other group buttons in the same Parent when pressed")]
     [ToolboxBitmap(typeof(Button))]
     [DefaultEvent("Click")]
-    public partial class cuiButtonGroup : cuiButton
+    public class cuiButtonGroup : cuiButton
     {
-        public cuiButtonGroup()
-        {
-            InitializeComponent();
-        }
-
         [Category("HartUI")]
         public override bool Checked
         {

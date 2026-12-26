@@ -12,12 +12,12 @@ namespace HartUI.Controls
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [Description("Lets the user input characters in separate boxes")]
     [DefaultEvent("FinishedTypingContent")]
-    public partial class cuiOTPasswordBox : UserControl
+    public class cuiOTPasswordBox : Control
     {
         public cuiOTPasswordBox()
         {
-            InitializeComponent();
-            SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint, true);
+            Size = new Size(315, 45);
+            SetStyle(ControlStyles.UserPaint | ControlStyles.SupportsTransparentBackColor | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
         }
 
         [Category("HartUI")]

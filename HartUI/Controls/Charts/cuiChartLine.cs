@@ -11,11 +11,11 @@ namespace HartUI.Controls.Charts
 {
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [Description("Simple line chart control")]
-    public partial class cuiChartLine : UserControl
+    public class cuiChartLine : Control
     {
         public cuiChartLine()
         {
-            InitializeComponent();
+            Size = new Size(495, 295);
             DoubleBuffered = true;
             Font = new Font("Microsoft Yahei UI", 8.25f);
         }

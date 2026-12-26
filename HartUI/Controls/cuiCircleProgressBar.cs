@@ -9,13 +9,17 @@ namespace HartUI.Controls
     [Designer(typeof(DesignerIntegration.HartControlDesigner))]
     [Description("Progress bar in the shape of a circle")]
     [ToolboxBitmap(typeof(ProgressBar))]
-    public partial class cuiCircleProgressBar : UserControl
+    public class cuiCircleProgressBar : Control
     {
         public cuiCircleProgressBar()
         {
-            InitializeComponent();
             Size = new Size(48, 48);
-            SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
+            SetStyle(
+                ControlStyles.UserPaint |
+                ControlStyles.AllPaintingInWmPaint |
+                ControlStyles.OptimizedDoubleBuffer |
+                ControlStyles.ResizeRedraw,
+                true);
             TabStop = false;
         }
 
