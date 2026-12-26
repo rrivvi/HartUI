@@ -146,29 +146,34 @@ namespace HartUI.Misc.Internal
             }
         }
 
+        internal static class HartDesignerActions
+        {
+            public static DesignerActionListCollection Get(IComponent component, ref DesignerActionListCollection cache)
+            {
+                if (!(component is Control control) || control.IsDisposed)
+                {
+                    return new DesignerActionListCollection();
+                }
+
+                return cache ?? (cache = new DesignerActionListCollection
+                {
+                    new HartActionList(control, SharedDesigner)
+                });
+            }
+        }
+
         internal class HartControlDesigner : ControlDesigner
         {
             private DesignerActionListCollection _actionLists;
 
-            public override DesignerActionListCollection ActionLists
-            {
-                get
-                {
-                    if (!(Component is Control control) || control.IsDisposed)
-                    {
-                        return new DesignerActionListCollection();
-                    }
+            public override DesignerActionListCollection ActionLists => HartDesignerActions.Get(Component, ref _actionLists);
+        }
 
-                    if (_actionLists == null)
-                    {
-                        _actionLists = new DesignerActionListCollection
-                        {
-                            new HartActionList(control, SharedDesigner)
-                        };
-                    }
-                    return _actionLists;
-                }
-            }
+        internal class HartPanelDesigner : ScrollableControlDesigner
+        {
+            private DesignerActionListCollection _actionLists;
+
+            public override DesignerActionListCollection ActionLists => HartDesignerActions.Get(Component, ref _actionLists);
         }
 
         internal class HartComponentDesigner : ComponentDesigner

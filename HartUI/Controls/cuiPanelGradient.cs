@@ -7,7 +7,7 @@ using System.Windows.Forms;
 
 namespace HartUI.Controls
 {
-    [Designer(typeof(DesignerIntegration.HartControlDesigner))]
+    [Designer(typeof(DesignerIntegration.HartPanelDesigner))]
     [Description("cuiPanel with a gradient instead")]
     public class cuiPanelGradient : Panel
     {

@@ -7,7 +7,7 @@ using System.Windows.Forms;
 
 namespace HartUI.Controls
 {
-    [Designer(typeof(DesignerIntegration.HartControlDesigner))]
+    [Designer(typeof(DesignerIntegration.HartPanelDesigner))]
     [ToolboxBitmap(typeof(Panel))]
     public class cuiPanel : Panel
     {
