@@ -32,6 +32,7 @@ namespace HartUI.Controls
         private int privateBorderSize = 1;
         private bool privateUnderlinedStyle = true;
 
+        // TODO: clarify confusing naming
         internal bool internalIsFocused = false;
         private bool privateIsFocused
         {

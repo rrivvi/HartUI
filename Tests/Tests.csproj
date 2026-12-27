@@ -26,4 +26,9 @@
     <Using Include="NUnit.Framework" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Controls\" />
+    <Folder Include="Components\" />
+  </ItemGroup>
+
 </Project>

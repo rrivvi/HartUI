@@ -17,6 +17,7 @@ namespace HartUI.Controls
     [DefaultEvent("CheckedChanged")]
     public class cuiSwitch : Control
     {
+        // TODO: can probably just be a property
         private const int Duration = 350;
 
         private readonly Timer animationTimer;

@@ -27,6 +27,8 @@ namespace HartUI.Misc.Internal
         internal int CopiedCount => _clipboard.Count;
         internal Type CopiedFromType { get; private set; }
 
+        // TODO: this should probaby be done through attributes instead of hardcoding property names here
+        // only purely-cosmetic properties should be copied, not ones that alter how the control behaves
         private static readonly HashSet<string> excludedPropertyNames = new HashSet<string> {
             "Checked",
             "Content",
@@ -50,6 +52,7 @@ namespace HartUI.Misc.Internal
             "ProgressValue",
             "Multiline",
             "DataPoints",
+            "UsePercent",
             "CustomXAxis",
             "DialogResult",
             "Group",
@@ -67,7 +70,14 @@ namespace HartUI.Misc.Internal
             "ScrollOffset",
             "SelectedTab",
             "NumericValue",
-            "PlaceholderText"
+            "PlaceholderText",
+            "AutoSize",
+            "SelectionMode",
+            "AllowUserInteraction",
+            "ShowPlus",
+            "ShowDelete",
+            "NamingConvention",
+            "PasswordChar",
         };
 
         internal static bool IsDisposed(Component component)

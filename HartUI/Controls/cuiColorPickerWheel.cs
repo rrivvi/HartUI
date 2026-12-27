@@ -35,6 +35,7 @@ namespace HartUI.Controls
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, true);
             SetStyle(ControlStyles.ResizeRedraw, false);
+            Size = new Size(150, 150);
         }
 
         protected override void OnResize(EventArgs e)
