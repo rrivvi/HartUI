@@ -600,7 +600,7 @@ namespace HartUI.Controls
                         e.Graphics.DrawPath(insetBackgroundPen, focusPath);
                     }
 
-                    using (Pen focusPen = new Pen(Checked ? renderedBackgroundColor : FurthestColor(renderedBackgroundColor, renderedForeColor, BackColor), 1))
+                    using (Pen focusPen = new Pen(Checked ? renderedBackgroundColor : FurthestNonTransparentColor(renderedBackgroundColor, renderedForeColor, BackColor), 1))
                     {
                         e.Graphics.DrawPath(focusPen, focusPath);
                     }

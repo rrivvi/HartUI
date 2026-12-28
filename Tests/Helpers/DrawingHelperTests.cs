@@ -101,9 +101,9 @@ namespace Tests.Helpers
 
             Assert.Multiple(() =>
             {
-                Assert.That(DrawingHelper.FurthestColor(near, far, Color.White), Is.EqualTo(far));
-                Assert.That(DrawingHelper.FurthestColor(far, near, Color.White), Is.EqualTo(far));
-                Assert.That(DrawingHelper.FurthestColor(red, green, Color.Black), Is.EqualTo(green));
+                Assert.That(DrawingHelper.FurthestNonTransparentColor(near, far, Color.White), Is.EqualTo(far));
+                Assert.That(DrawingHelper.FurthestNonTransparentColor(far, near, Color.White), Is.EqualTo(far));
+                Assert.That(DrawingHelper.FurthestNonTransparentColor(red, green, Color.Black), Is.EqualTo(green));
             });
         }
 

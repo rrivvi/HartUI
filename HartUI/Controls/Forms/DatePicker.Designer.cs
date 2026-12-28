@@ -33,14 +33,14 @@ namespace HartUI.Controls.Forms
         {
             this.components = new System.ComponentModel.Container();
             this.pagePanel = new System.Windows.Forms.Panel();
-            this.cuiLabel3 = new HartUI.Controls.cuiLabel();
+            this.expandYearButton = new HartUI.Controls.cuiButton();
+            this.cancelButton = new HartUI.Controls.cuiButton();
+            this.doneButton = new HartUI.Controls.cuiButton();
+            this.closeButton = new HartUI.Controls.cuiButton();
+            this.dateLabel = new HartUI.Controls.cuiLabel();
             this.cuiFormRounder1 = new HartUI.Components.cuiFormRounder();
             this.cuiFormDrag1 = new HartUI.Components.cuiFormDrag(this.components);
             this.cuiControlDrag1 = new HartUI.Components.cuiControlDrag(this.components);
-            this.cuiButton5 = new HartUI.Controls.cuiButton();
-            this.cuiButton3 = new HartUI.Controls.cuiButton();
-            this.cuiButton2 = new HartUI.Controls.cuiButton();
-            this.cuiButton1 = new HartUI.Controls.cuiButton();
             this.SuspendLayout();
             // 
             // pagePanel
@@ -51,17 +51,182 @@ namespace HartUI.Controls.Forms
             this.pagePanel.Size = new System.Drawing.Size(376, 196);
             this.pagePanel.TabIndex = 26;
             // 
-            // cuiLabel3
+            // expandYearButton
             // 
-            this.cuiLabel3.Content = "yyyy,\\ xxxxxxxxx";
-            this.cuiLabel3.Font = new System.Drawing.Font("Microsoft YaHei UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.cuiLabel3.ForeColor = System.Drawing.SystemColors.AppWorkspace;
-            this.cuiLabel3.HorizontalAlignment = System.Drawing.StringAlignment.Near;
-            this.cuiLabel3.Location = new System.Drawing.Point(51, 16);
-            this.cuiLabel3.Name = "cuiLabel3";
-            this.cuiLabel3.Size = new System.Drawing.Size(261, 15);
-            this.cuiLabel3.TabIndex = 25;
-            this.cuiLabel3.TabStop = false;
+            this.expandYearButton.CheckButton = false;
+            this.expandYearButton.Checked = false;
+            this.expandYearButton.CheckedBackground = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(106)))), ((int)(((byte)(0)))));
+            this.expandYearButton.CheckedForeColor = System.Drawing.Color.Empty;
+            this.expandYearButton.CheckedImageTint = System.Drawing.Color.Empty;
+            this.expandYearButton.CheckedOutline = System.Drawing.Color.Empty;
+            this.expandYearButton.Content = "";
+            this.expandYearButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.expandYearButton.DialogResult = System.Windows.Forms.DialogResult.None;
+            this.expandYearButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
+            this.expandYearButton.ForeColor = System.Drawing.Color.Gray;
+            this.expandYearButton.HoverBackground = System.Drawing.Color.Empty;
+            this.expandYearButton.HoverForeColor = System.Drawing.Color.Empty;
+            this.expandYearButton.HoverImageTint = System.Drawing.Color.Gray;
+            this.expandYearButton.HoverOutline = System.Drawing.Color.Empty;
+            this.expandYearButton.Image = global::HartUI.Properties.Resources.down_arrow;
+            this.expandYearButton.ImageExpand = new System.Drawing.Point(2, 2);
+            this.expandYearButton.Location = new System.Drawing.Point(16, 10);
+            this.expandYearButton.Name = "expandYearButton";
+            this.expandYearButton.NormalBackground = System.Drawing.Color.Empty;
+            this.expandYearButton.NormalForeColor = System.Drawing.Color.Gray;
+            this.expandYearButton.NormalImageTint = System.Drawing.Color.Gray;
+            this.expandYearButton.NormalOutline = System.Drawing.Color.Empty;
+            this.expandYearButton.OutlineThickness = 1.6F;
+            this.expandYearButton.Padding = new System.Windows.Forms.Padding(12);
+            this.expandYearButton.PressedBackground = System.Drawing.Color.Empty;
+            this.expandYearButton.PressedForeColor = System.Drawing.Color.Empty;
+            this.expandYearButton.PressedImageTint = System.Drawing.Color.Gray;
+            this.expandYearButton.PressedOutline = System.Drawing.Color.Empty;
+            this.expandYearButton.Rounding = new System.Windows.Forms.Padding(8);
+            this.expandYearButton.Size = new System.Drawing.Size(29, 29);
+            this.expandYearButton.TabIndex = 27;
+            this.expandYearButton.TextAlignment = System.Drawing.StringAlignment.Center;
+            this.expandYearButton.TextPadding = 12;
+            this.expandYearButton.TextSpacing = 2;
+            this.expandYearButton.Click += new System.EventHandler(this.cuiButton5_Click);
+            this.expandYearButton.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.cuiButton5_PreviewKeyDown);
+            // 
+            // cancelButton
+            // 
+            this.cancelButton.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.cancelButton.CheckButton = false;
+            this.cancelButton.Checked = false;
+            this.cancelButton.CheckedBackground = System.Drawing.Color.Empty;
+            this.cancelButton.CheckedForeColor = System.Drawing.Color.White;
+            this.cancelButton.CheckedImageTint = System.Drawing.Color.White;
+            this.cancelButton.CheckedOutline = System.Drawing.Color.Empty;
+            this.cancelButton.Content = "Cancel";
+            this.cancelButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.cancelButton.DialogResult = System.Windows.Forms.DialogResult.None;
+            this.cancelButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
+            this.cancelButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
+            this.cancelButton.HoverBackground = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.cancelButton.HoverForeColor = System.Drawing.Color.White;
+            this.cancelButton.HoverImageTint = System.Drawing.Color.White;
+            this.cancelButton.HoverOutline = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.cancelButton.Image = global::HartUI.Properties.Resources.crossmark;
+            this.cancelButton.ImageExpand = new System.Drawing.Point(2, 2);
+            this.cancelButton.Location = new System.Drawing.Point(202, 258);
+            this.cancelButton.Name = "cancelButton";
+            this.cancelButton.NormalBackground = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.cancelButton.NormalForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
+            this.cancelButton.NormalImageTint = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
+            this.cancelButton.NormalOutline = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.cancelButton.OutlineThickness = 1F;
+            this.cancelButton.Padding = new System.Windows.Forms.Padding(12);
+            this.cancelButton.PressedBackground = System.Drawing.Color.FromArgb(((int)(((byte)(16)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.cancelButton.PressedForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
+            this.cancelButton.PressedImageTint = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
+            this.cancelButton.PressedOutline = System.Drawing.Color.Empty;
+            this.cancelButton.Rounding = new System.Windows.Forms.Padding(8);
+            this.cancelButton.Size = new System.Drawing.Size(186, 43);
+            this.cancelButton.TabIndex = 24;
+            this.cancelButton.TextAlignment = System.Drawing.StringAlignment.Center;
+            this.cancelButton.TextPadding = 12;
+            this.cancelButton.TextSpacing = 2;
+            this.cancelButton.Click += new System.EventHandler(this.cuiButton3_Click);
+            this.cancelButton.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.cuiButton3_PreviewKeyDown);
+            // 
+            // doneButton
+            // 
+            this.doneButton.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.doneButton.CheckButton = false;
+            this.doneButton.Checked = false;
+            this.doneButton.CheckedBackground = System.Drawing.Color.Empty;
+            this.doneButton.CheckedForeColor = System.Drawing.Color.White;
+            this.doneButton.CheckedImageTint = System.Drawing.Color.White;
+            this.doneButton.CheckedOutline = System.Drawing.Color.Empty;
+            this.doneButton.Content = "Done";
+            this.doneButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.doneButton.DialogResult = System.Windows.Forms.DialogResult.None;
+            this.doneButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
+            this.doneButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
+            this.doneButton.HoverBackground = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.doneButton.HoverForeColor = System.Drawing.Color.White;
+            this.doneButton.HoverImageTint = System.Drawing.Color.White;
+            this.doneButton.HoverOutline = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.doneButton.Image = global::HartUI.Properties.Resources.yes;
+            this.doneButton.ImageExpand = new System.Drawing.Point(2, 2);
+            this.doneButton.Location = new System.Drawing.Point(10, 258);
+            this.doneButton.Name = "doneButton";
+            this.doneButton.NormalBackground = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.doneButton.NormalForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
+            this.doneButton.NormalImageTint = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
+            this.doneButton.NormalOutline = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.doneButton.OutlineThickness = 1F;
+            this.doneButton.Padding = new System.Windows.Forms.Padding(12);
+            this.doneButton.PressedBackground = System.Drawing.Color.FromArgb(((int)(((byte)(16)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.doneButton.PressedForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
+            this.doneButton.PressedImageTint = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
+            this.doneButton.PressedOutline = System.Drawing.Color.Empty;
+            this.doneButton.Rounding = new System.Windows.Forms.Padding(8);
+            this.doneButton.Size = new System.Drawing.Size(186, 43);
+            this.doneButton.TabIndex = 23;
+            this.doneButton.TextAlignment = System.Drawing.StringAlignment.Center;
+            this.doneButton.TextPadding = 12;
+            this.doneButton.TextSpacing = 2;
+            this.doneButton.Click += new System.EventHandler(this.cuiButton2_Click);
+            this.doneButton.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.cuiButton2_PreviewKeyDown);
+            // 
+            // closeButton
+            // 
+            this.closeButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.closeButton.CheckButton = false;
+            this.closeButton.Checked = false;
+            this.closeButton.CheckedBackground = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(106)))), ((int)(((byte)(0)))));
+            this.closeButton.CheckedForeColor = System.Drawing.Color.White;
+            this.closeButton.CheckedImageTint = System.Drawing.Color.White;
+            this.closeButton.CheckedOutline = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(106)))), ((int)(((byte)(0)))));
+            this.closeButton.Content = "";
+            this.closeButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.closeButton.DialogResult = System.Windows.Forms.DialogResult.None;
+            this.closeButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
+            this.closeButton.ForeColor = System.Drawing.Color.Gray;
+            this.closeButton.HoverBackground = System.Drawing.Color.Empty;
+            this.closeButton.HoverForeColor = System.Drawing.Color.White;
+            this.closeButton.HoverImageTint = System.Drawing.Color.White;
+            this.closeButton.HoverOutline = System.Drawing.Color.Empty;
+            this.closeButton.Image = global::HartUI.Properties.Resources.crossmark;
+            this.closeButton.ImageExpand = new System.Drawing.Point(2, 2);
+            this.closeButton.Location = new System.Drawing.Point(355, 1);
+            this.closeButton.Name = "closeButton";
+            this.closeButton.NormalBackground = System.Drawing.Color.Empty;
+            this.closeButton.NormalForeColor = System.Drawing.Color.Gray;
+            this.closeButton.NormalImageTint = System.Drawing.Color.Gray;
+            this.closeButton.NormalOutline = System.Drawing.Color.Empty;
+            this.closeButton.OutlineThickness = 1.6F;
+            this.closeButton.Padding = new System.Windows.Forms.Padding(12);
+            this.closeButton.PressedBackground = System.Drawing.Color.Empty;
+            this.closeButton.PressedForeColor = System.Drawing.Color.White;
+            this.closeButton.PressedImageTint = System.Drawing.Color.Gray;
+            this.closeButton.PressedOutline = System.Drawing.Color.Empty;
+            this.closeButton.Rounding = new System.Windows.Forms.Padding(8);
+            this.closeButton.Size = new System.Drawing.Size(43, 43);
+            this.closeButton.TabIndex = 21;
+            this.closeButton.TextAlignment = System.Drawing.StringAlignment.Center;
+            this.closeButton.TextPadding = 12;
+            this.closeButton.TextSpacing = 2;
+            this.closeButton.Click += new System.EventHandler(this.cuiButton1_Click);
+            this.closeButton.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.cuiButton1_PreviewKeyDown);
+            // 
+            // dateLabel
+            // 
+            this.dateLabel.Content = "yyyy,\\ xxxxxxxxx";
+            this.dateLabel.Font = new System.Drawing.Font("Microsoft YaHei UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.dateLabel.ForeColor = System.Drawing.SystemColors.AppWorkspace;
+            this.dateLabel.HorizontalAlignment = System.Drawing.StringAlignment.Near;
+            this.dateLabel.Location = new System.Drawing.Point(51, 16);
+            this.dateLabel.Name = "dateLabel";
+            this.dateLabel.Size = new System.Drawing.Size(261, 15);
+            this.dateLabel.TabIndex = 25;
+            this.dateLabel.TabStop = false;
             // 
             // cuiFormRounder1
             // 
@@ -75,184 +240,19 @@ namespace HartUI.Controls.Forms
             // 
             // cuiControlDrag1
             // 
-            this.cuiControlDrag1.TargetControl = this.cuiLabel3;
-            // 
-            // cuiButton5
-            // 
-            this.cuiButton5.CheckButton = false;
-            this.cuiButton5.Checked = false;
-            this.cuiButton5.CheckedBackground = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(106)))), ((int)(((byte)(0)))));
-            this.cuiButton5.CheckedForeColor = System.Drawing.Color.Empty;
-            this.cuiButton5.CheckedImageTint = System.Drawing.Color.Empty;
-            this.cuiButton5.CheckedOutline = System.Drawing.Color.Empty;
-            this.cuiButton5.Content = "";
-            this.cuiButton5.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.cuiButton5.DialogResult = System.Windows.Forms.DialogResult.None;
-            this.cuiButton5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
-            this.cuiButton5.ForeColor = System.Drawing.Color.Gray;
-            this.cuiButton5.HoverBackground = System.Drawing.Color.Empty;
-            this.cuiButton5.HoverForeColor = System.Drawing.Color.Empty;
-            this.cuiButton5.HoverImageTint = System.Drawing.Color.Gray;
-            this.cuiButton5.HoverOutline = System.Drawing.Color.Empty;
-            this.cuiButton5.Image = global::HartUI.Properties.Resources.down_arrow;
-            this.cuiButton5.ImageExpand = new System.Drawing.Point(2, 2);
-            this.cuiButton5.Location = new System.Drawing.Point(16, 10);
-            this.cuiButton5.Name = "cuiButton5";
-            this.cuiButton5.NormalBackground = System.Drawing.Color.Empty;
-            this.cuiButton5.NormalForeColor = System.Drawing.Color.Gray;
-            this.cuiButton5.NormalImageTint = System.Drawing.Color.Gray;
-            this.cuiButton5.NormalOutline = System.Drawing.Color.Empty;
-            this.cuiButton5.OutlineThickness = 1.6F;
-            this.cuiButton5.Padding = new System.Windows.Forms.Padding(12);
-            this.cuiButton5.PressedBackground = System.Drawing.Color.Empty;
-            this.cuiButton5.PressedForeColor = System.Drawing.Color.Empty;
-            this.cuiButton5.PressedImageTint = System.Drawing.Color.Gray;
-            this.cuiButton5.PressedOutline = System.Drawing.Color.Empty;
-            this.cuiButton5.Rounding = new System.Windows.Forms.Padding(8);
-            this.cuiButton5.Size = new System.Drawing.Size(29, 29);
-            this.cuiButton5.TabIndex = 27;
-            this.cuiButton5.TextAlignment = System.Drawing.StringAlignment.Center;
-            this.cuiButton5.TextPadding = 12;
-            this.cuiButton5.TextSpacing = 2;
-            this.cuiButton5.Click += new System.EventHandler(this.cuiButton5_Click);
-            this.cuiButton5.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.cuiButton5_PreviewKeyDown);
-            // 
-            // cuiButton3
-            // 
-            this.cuiButton3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.cuiButton3.CheckButton = false;
-            this.cuiButton3.Checked = false;
-            this.cuiButton3.CheckedBackground = System.Drawing.Color.Empty;
-            this.cuiButton3.CheckedForeColor = System.Drawing.Color.White;
-            this.cuiButton3.CheckedImageTint = System.Drawing.Color.White;
-            this.cuiButton3.CheckedOutline = System.Drawing.Color.Empty;
-            this.cuiButton3.Content = "Cancel";
-            this.cuiButton3.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.cuiButton3.DialogResult = System.Windows.Forms.DialogResult.None;
-            this.cuiButton3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
-            this.cuiButton3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
-            this.cuiButton3.HoverBackground = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.cuiButton3.HoverForeColor = System.Drawing.Color.White;
-            this.cuiButton3.HoverImageTint = System.Drawing.Color.White;
-            this.cuiButton3.HoverOutline = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.cuiButton3.Image = global::HartUI.Properties.Resources.crossmark;
-            this.cuiButton3.ImageExpand = new System.Drawing.Point(2, 2);
-            this.cuiButton3.Location = new System.Drawing.Point(202, 258);
-            this.cuiButton3.Name = "cuiButton3";
-            this.cuiButton3.NormalBackground = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.cuiButton3.NormalForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
-            this.cuiButton3.NormalImageTint = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
-            this.cuiButton3.NormalOutline = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.cuiButton3.OutlineThickness = 1F;
-            this.cuiButton3.Padding = new System.Windows.Forms.Padding(12);
-            this.cuiButton3.PressedBackground = System.Drawing.Color.FromArgb(((int)(((byte)(16)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.cuiButton3.PressedForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
-            this.cuiButton3.PressedImageTint = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
-            this.cuiButton3.PressedOutline = System.Drawing.Color.Empty;
-            this.cuiButton3.Rounding = new System.Windows.Forms.Padding(8);
-            this.cuiButton3.Size = new System.Drawing.Size(186, 43);
-            this.cuiButton3.TabIndex = 24;
-            this.cuiButton3.TextAlignment = System.Drawing.StringAlignment.Center;
-            this.cuiButton3.TextPadding = 12;
-            this.cuiButton3.TextSpacing = 2;
-            this.cuiButton3.Click += new System.EventHandler(this.cuiButton3_Click);
-            this.cuiButton3.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.cuiButton3_PreviewKeyDown);
-            // 
-            // cuiButton2
-            // 
-            this.cuiButton2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.cuiButton2.CheckButton = false;
-            this.cuiButton2.Checked = false;
-            this.cuiButton2.CheckedBackground = System.Drawing.Color.Empty;
-            this.cuiButton2.CheckedForeColor = System.Drawing.Color.White;
-            this.cuiButton2.CheckedImageTint = System.Drawing.Color.White;
-            this.cuiButton2.CheckedOutline = System.Drawing.Color.Empty;
-            this.cuiButton2.Content = "Done";
-            this.cuiButton2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.cuiButton2.DialogResult = System.Windows.Forms.DialogResult.None;
-            this.cuiButton2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
-            this.cuiButton2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
-            this.cuiButton2.HoverBackground = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.cuiButton2.HoverForeColor = System.Drawing.Color.White;
-            this.cuiButton2.HoverImageTint = System.Drawing.Color.White;
-            this.cuiButton2.HoverOutline = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.cuiButton2.Image = global::HartUI.Properties.Resources.yes;
-            this.cuiButton2.ImageExpand = new System.Drawing.Point(2, 2);
-            this.cuiButton2.Location = new System.Drawing.Point(10, 258);
-            this.cuiButton2.Name = "cuiButton2";
-            this.cuiButton2.NormalBackground = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.cuiButton2.NormalForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
-            this.cuiButton2.NormalImageTint = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
-            this.cuiButton2.NormalOutline = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.cuiButton2.OutlineThickness = 1F;
-            this.cuiButton2.Padding = new System.Windows.Forms.Padding(12);
-            this.cuiButton2.PressedBackground = System.Drawing.Color.FromArgb(((int)(((byte)(16)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.cuiButton2.PressedForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
-            this.cuiButton2.PressedImageTint = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
-            this.cuiButton2.PressedOutline = System.Drawing.Color.Empty;
-            this.cuiButton2.Rounding = new System.Windows.Forms.Padding(8);
-            this.cuiButton2.Size = new System.Drawing.Size(186, 43);
-            this.cuiButton2.TabIndex = 23;
-            this.cuiButton2.TextAlignment = System.Drawing.StringAlignment.Center;
-            this.cuiButton2.TextPadding = 12;
-            this.cuiButton2.TextSpacing = 2;
-            this.cuiButton2.Click += new System.EventHandler(this.cuiButton2_Click);
-            this.cuiButton2.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.cuiButton2_PreviewKeyDown);
-            // 
-            // cuiButton1
-            // 
-            this.cuiButton1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.cuiButton1.CheckButton = false;
-            this.cuiButton1.Checked = false;
-            this.cuiButton1.CheckedBackground = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(106)))), ((int)(((byte)(0)))));
-            this.cuiButton1.CheckedForeColor = System.Drawing.Color.White;
-            this.cuiButton1.CheckedImageTint = System.Drawing.Color.White;
-            this.cuiButton1.CheckedOutline = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(106)))), ((int)(((byte)(0)))));
-            this.cuiButton1.Content = "";
-            this.cuiButton1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.cuiButton1.DialogResult = System.Windows.Forms.DialogResult.None;
-            this.cuiButton1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
-            this.cuiButton1.ForeColor = System.Drawing.Color.Gray;
-            this.cuiButton1.HoverBackground = System.Drawing.Color.Empty;
-            this.cuiButton1.HoverForeColor = System.Drawing.Color.White;
-            this.cuiButton1.HoverImageTint = System.Drawing.Color.White;
-            this.cuiButton1.HoverOutline = System.Drawing.Color.Empty;
-            this.cuiButton1.Image = global::HartUI.Properties.Resources.crossmark;
-            this.cuiButton1.ImageExpand = new System.Drawing.Point(2, 2);
-            this.cuiButton1.Location = new System.Drawing.Point(355, 1);
-            this.cuiButton1.Name = "cuiButton1";
-            this.cuiButton1.NormalBackground = System.Drawing.Color.Empty;
-            this.cuiButton1.NormalForeColor = System.Drawing.Color.Gray;
-            this.cuiButton1.NormalImageTint = System.Drawing.Color.Gray;
-            this.cuiButton1.NormalOutline = System.Drawing.Color.Empty;
-            this.cuiButton1.OutlineThickness = 1.6F;
-            this.cuiButton1.Padding = new System.Windows.Forms.Padding(12);
-            this.cuiButton1.PressedBackground = System.Drawing.Color.Empty;
-            this.cuiButton1.PressedForeColor = System.Drawing.Color.White;
-            this.cuiButton1.PressedImageTint = System.Drawing.Color.Gray;
-            this.cuiButton1.PressedOutline = System.Drawing.Color.Empty;
-            this.cuiButton1.Rounding = new System.Windows.Forms.Padding(8);
-            this.cuiButton1.Size = new System.Drawing.Size(43, 43);
-            this.cuiButton1.TabIndex = 21;
-            this.cuiButton1.TextAlignment = System.Drawing.StringAlignment.Center;
-            this.cuiButton1.TextPadding = 12;
-            this.cuiButton1.TextSpacing = 2;
-            this.cuiButton1.Click += new System.EventHandler(this.cuiButton1_Click);
-            this.cuiButton1.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.cuiButton1_PreviewKeyDown);
+            this.cuiControlDrag1.TargetControl = this.dateLabel;
             // 
             // DatePicker
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.Black;
             this.ClientSize = new System.Drawing.Size(400, 313);
-            this.Controls.Add(this.cuiButton5);
+            this.Controls.Add(this.expandYearButton);
             this.Controls.Add(this.pagePanel);
-            this.Controls.Add(this.cuiButton3);
-            this.Controls.Add(this.cuiButton2);
-            this.Controls.Add(this.cuiButton1);
-            this.Controls.Add(this.cuiLabel3);
+            this.Controls.Add(this.cancelButton);
+            this.Controls.Add(this.doneButton);
+            this.Controls.Add(this.closeButton);
+            this.Controls.Add(this.dateLabel);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "DatePicker";
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
@@ -264,13 +264,13 @@ namespace HartUI.Controls.Forms
 
         #endregion
         private cuiFormDrag cuiFormDrag1;
-        private cuiLabel cuiLabel3;
+        private cuiLabel dateLabel;
         private System.Windows.Forms.Panel pagePanel;
         private cuiControlDrag cuiControlDrag1;
-        private cuiButton cuiButton5;
+        private cuiButton expandYearButton;
         public Components.cuiFormRounder cuiFormRounder1;
-        protected internal cuiButton cuiButton2;
-        protected internal cuiButton cuiButton3;
-        protected internal cuiButton cuiButton1;
+        protected internal cuiButton doneButton;
+        protected internal cuiButton cancelButton;
+        protected internal cuiButton closeButton;
     }
 }

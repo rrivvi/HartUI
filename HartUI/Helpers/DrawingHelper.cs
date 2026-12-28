@@ -183,9 +183,22 @@ namespace HartUI.Helpers
             return ColorFromHSV(hue, saturation, value, color.A);
         }
 
-        public static Color FurthestColor(Color c1, Color c2, Color target)
+        public static Color FurthestNonTransparentColor(Color c1, Color c2, Color target)
         {
-            return ColorDistance(c1, target) > ColorDistance(c2, target) ? c1 : c2;
+            Color furthestColor = ColorDistance(c1, target) > ColorDistance(c2, target) ? c1 : c2;
+            if (furthestColor.A == 0)
+            {
+                if (furthestColor == c1)
+                {
+                    furthestColor = c2;
+                }
+                else
+                {
+                    furthestColor = c1;
+                }
+            }
+
+            return furthestColor;
         }
 
         private static int ColorDistance(Color a, Color b)

@@ -17,7 +17,7 @@ namespace HartUI.Controls.Forms
             set
             {
                 privateValue = value;
-                cuiLabel3.Content = value.ToString("D");
+                dateLabel.Content = value.ToString("D");
                 yearPickerControl?.UpdateYearButtons();
                 monthDayPickerControl?.UpdateDayButtons();
             }
@@ -69,53 +69,53 @@ namespace HartUI.Controls.Forms
             this.SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
 
             pagePanel.Controls.Add(monthDayPickerControl);
-            ActiveControl = cuiButton5;
+            ActiveControl = expandYearButton;
         }
 
         protected override void OnForeColorChanged(EventArgs e)
         {
             base.OnForeColorChanged(e);
 
-            cuiButton2.ForeColor = Color.FromArgb(255, ForeColor);
-            cuiButton2.HoverForeColor = cuiButton2.ForeColor;
-            cuiButton2.PressedForeColor = cuiButton2.ForeColor;
+            doneButton.ForeColor = Color.FromArgb(255, ForeColor);
+            doneButton.HoverForeColor = doneButton.ForeColor;
+            doneButton.PressedForeColor = doneButton.ForeColor;
 
-            cuiButton3.ForeColor = cuiButton2.ForeColor;
+            cancelButton.ForeColor = doneButton.ForeColor;
 
-            cuiButton3.HoverForeColor = cuiButton2.ForeColor;
-            cuiButton3.PressedForeColor = cuiButton2.ForeColor;
+            cancelButton.HoverForeColor = doneButton.ForeColor;
+            cancelButton.PressedForeColor = doneButton.ForeColor;
 
-            cuiButton2.NormalImageTint = cuiButton2.ForeColor;
-            cuiButton3.NormalImageTint = cuiButton2.ForeColor;
-            cuiButton2.HoverImageTint = cuiButton2.ForeColor;
-            cuiButton3.HoverImageTint = cuiButton2.ForeColor;
-            cuiButton2.PressedImageTint = cuiButton2.ForeColor;
-            cuiButton3.PressedImageTint = cuiButton2.ForeColor;
+            doneButton.NormalImageTint = doneButton.ForeColor;
+            cancelButton.NormalImageTint = doneButton.ForeColor;
+            doneButton.HoverImageTint = doneButton.ForeColor;
+            cancelButton.HoverImageTint = doneButton.ForeColor;
+            doneButton.PressedImageTint = doneButton.ForeColor;
+            cancelButton.PressedImageTint = doneButton.ForeColor;
 
-            cuiLabel3.ForeColor = cuiButton2.ForeColor;
+            dateLabel.ForeColor = doneButton.ForeColor;
 
-            cuiButton1.NormalForeColor = Color.FromArgb(128, cuiButton2.ForeColor);
-            cuiButton1.NormalImageTint = cuiButton1.NormalForeColor;
-            cuiButton1.PressedForeColor = cuiButton1.NormalForeColor;
-            cuiButton1.PressedImageTint = cuiButton1.NormalForeColor;
-            cuiButton1.HoverForeColor = cuiButton2.ForeColor;
-            cuiButton1.HoverImageTint = cuiButton2.ForeColor;
+            closeButton.NormalForeColor = Color.FromArgb(128, doneButton.ForeColor);
+            closeButton.NormalImageTint = closeButton.NormalForeColor;
+            closeButton.PressedForeColor = closeButton.NormalForeColor;
+            closeButton.PressedImageTint = closeButton.NormalForeColor;
+            closeButton.HoverForeColor = doneButton.ForeColor;
+            closeButton.HoverImageTint = doneButton.ForeColor;
 
-            cuiButton5.NormalForeColor = cuiButton1.NormalForeColor;
-            cuiButton5.NormalImageTint = cuiButton1.NormalImageTint;
-            cuiButton5.PressedForeColor = cuiButton1.PressedForeColor;
-            cuiButton5.PressedImageTint = cuiButton1.PressedImageTint;
-            cuiButton5.HoverForeColor = cuiButton2.HoverForeColor;
-            cuiButton5.HoverImageTint = cuiButton2.HoverImageTint;
+            expandYearButton.NormalForeColor = Color.FromArgb(128, ForeColor);
+            expandYearButton.NormalImageTint = expandYearButton.NormalForeColor;
+            expandYearButton.PressedForeColor = Color.FromArgb(72, ForeColor);
+            expandYearButton.PressedImageTint = expandYearButton.PressedForeColor;
+            expandYearButton.HoverForeColor = Color.FromArgb(96, ForeColor);
+            expandYearButton.HoverImageTint = expandYearButton.HoverForeColor;
 
             if (monthDayPickerControl != null)
             {
-                monthDayPickerControl.ForeColor = cuiButton2.ForeColor;
+                monthDayPickerControl.ForeColor = doneButton.ForeColor;
             }
 
             if (monthDayPickerControl != null)
             {
-                yearPickerControl.ForeColor = cuiButton2.ForeColor;
+                yearPickerControl.ForeColor = doneButton.ForeColor;
             }
         }
 
@@ -176,7 +176,7 @@ namespace HartUI.Controls.Forms
         {
             if (e.KeyCode == Keys.Tab || e.KeyCode == Keys.Down || e.KeyCode == Keys.Right)
             {
-                ActiveControl = cuiButton5;
+                ActiveControl = expandYearButton;
                 e.IsInputKey = true;
             }
             else if (e.KeyCode == Keys.Up)
@@ -225,7 +225,7 @@ namespace HartUI.Controls.Forms
         {
             if (e.KeyCode == Keys.Up || e.KeyCode == Keys.Left)
             {
-                ActiveControl = cuiButton3;
+                ActiveControl = cancelButton;
                 e.IsInputKey = true;
             }
             else if (e.KeyCode == Keys.Down)

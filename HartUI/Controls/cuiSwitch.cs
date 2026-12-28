@@ -257,7 +257,7 @@ namespace HartUI.Controls
                     e.Graphics.DrawPath(focusPen, focusPath);
 
                     focusPen.Width = 1;
-                    focusPen.Color = FurthestColor(CheckedBackground, CheckedForeground, BackColor);
+                    focusPen.Color = FurthestNonTransparentColor(CheckedBackground, CheckedForeground, BackColor);
                     e.Graphics.DrawPath(focusPen, focusPath);
                 }
             }

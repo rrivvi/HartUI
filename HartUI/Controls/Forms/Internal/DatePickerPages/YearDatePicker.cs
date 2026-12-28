@@ -49,17 +49,17 @@ namespace HartUI.Controls.Forms.Internal.DatePickerPages
 
             leftYearButton.NormalForeColor = Color.FromArgb(128, ForeColor);
             leftYearButton.NormalImageTint = leftYearButton.NormalForeColor;
-            leftYearButton.PressedForeColor = leftYearButton.NormalForeColor;
-            leftYearButton.PressedImageTint = leftYearButton.NormalForeColor;
-            leftYearButton.HoverForeColor = ForeColor;
-            leftYearButton.HoverImageTint = ForeColor;
+            leftYearButton.PressedForeColor = Color.FromArgb(72, ForeColor);
+            leftYearButton.PressedImageTint = leftYearButton.PressedForeColor;
+            leftYearButton.HoverForeColor = Color.FromArgb(96, ForeColor);
+            leftYearButton.HoverImageTint = leftYearButton.HoverForeColor;
 
             rightYearButton.NormalForeColor = leftYearButton.NormalForeColor;
-            rightYearButton.NormalImageTint = rightYearButton.NormalForeColor;
-            rightYearButton.PressedForeColor = rightYearButton.NormalForeColor;
-            rightYearButton.PressedImageTint = rightYearButton.NormalForeColor;
-            rightYearButton.HoverForeColor = ForeColor;
-            rightYearButton.HoverImageTint = ForeColor;
+            rightYearButton.NormalImageTint = leftYearButton.NormalImageTint;
+            rightYearButton.PressedForeColor = leftYearButton.PressedForeColor;
+            rightYearButton.PressedImageTint = leftYearButton.PressedImageTint;
+            rightYearButton.HoverForeColor = leftYearButton.HoverForeColor;
+            rightYearButton.HoverImageTint = leftYearButton.HoverImageTint;
         }
 
         internal void UpdateYearButtons()
@@ -150,7 +150,7 @@ namespace HartUI.Controls.Forms.Internal.DatePickerPages
             {
                 if (delta < 0)
                 {
-                    _datePickerForm.ActiveControl = _datePickerForm.cuiButton1;
+                    _datePickerForm.ActiveControl = _datePickerForm.closeButton;
                 }
                 else
                 {
@@ -176,12 +176,12 @@ namespace HartUI.Controls.Forms.Internal.DatePickerPages
         {
             if (e.KeyCode == Keys.Tab || e.KeyCode == Keys.Right)
             {
-                _datePickerForm.ActiveControl = _datePickerForm.cuiButton2;
+                _datePickerForm.ActiveControl = _datePickerForm.doneButton;
                 e.IsInputKey = true;
             }
             else if (e.KeyCode == Keys.Down)
             {
-                _datePickerForm.ActiveControl = _datePickerForm.cuiButton3;
+                _datePickerForm.ActiveControl = _datePickerForm.cancelButton;
                 e.IsInputKey = true;
             }
             else if (e.KeyCode == Keys.Up)
@@ -200,7 +200,7 @@ namespace HartUI.Controls.Forms.Internal.DatePickerPages
             }
             else if (e.KeyCode == Keys.Down)
             {
-                _datePickerForm.ActiveControl = _datePickerForm.cuiButton3;
+                _datePickerForm.ActiveControl = _datePickerForm.cancelButton;
                 e.IsInputKey = true;
             }
         }
